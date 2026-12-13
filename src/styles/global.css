@@ -1,7 +1,7 @@
 :root{
   --red:#CE362B; --red-h:#A92B22; --ink:#1A1B1E; --ink-2:#3A3B40; --mute:#6B6A66;
   --line:#E4E1DD; --soft:#F5F3F1; --white:#fff; --ok:#1F7A3A;
-  --cond:'Nunito',system-ui,sans-serif; --sans:'Nunito',system-ui,-apple-system,sans-serif;
+  --cond:'PT Sans Narrow','Arial Narrow',sans-serif; --sans:'Source Sans 3','Myriad Pro',system-ui,sans-serif;
   --wrap:1280px; --r:8px;
 }
 *{box-sizing:border-box}
@@ -355,3 +355,17 @@ body{font-size:15.5px}
 .pdp .ph,.panel,.cat,.box,.sum,.acc,.hero-imgs a{border-radius:12px}
 .hero-imgs a span{font-family:var(--sans);font-size:13px;border-radius:6px}
 @media (max-width:860px){.hero h1{font-size:38px}.page-h h1,.cathead h1{font-size:30px}.pdp h1{font-size:28px}.sec-h h2{font-size:25px}.price{font-size:20px}}
+
+/* tipografía tipo Myriad (Acme): Source Sans 3 + PT Sans Narrow para títulos */
+body{font-size:16px}
+h1,h2,h3,.hero h1,.sec-h h2,.page-h h1,.cathead h1,.pdp h1,.panel h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
+.hero h1{font-size:62px;line-height:1}
+.pdp h1{font-size:40px;line-height:1.05}
+.sec-h h2{font-size:36px}.page-h h1,.cathead h1{font-size:44px}.panel h3{font-size:30px}
+.btn{font-family:var(--sans);font-weight:700;font-size:17px}
+.price{font-family:var(--sans);font-weight:700}
+.badge{font-family:var(--sans);font-weight:700;font-size:12px}
+.cat b{font-family:var(--cond);font-size:22px;font-weight:700}
+.acc summary{font-family:var(--cond);font-size:21px;font-weight:700}
+.catnav a{font-weight:600;font-size:16px}
+@media (max-width:860px){.hero h1{font-size:42px}.pdp h1{font-size:32px}.page-h h1,.cathead h1{font-size:34px}.sec-h h2{font-size:28px}}
