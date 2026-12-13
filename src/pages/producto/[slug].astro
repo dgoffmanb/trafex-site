@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { productos, catDe, prodDe, prodsDe, clp, conIva, img } from '../../lib.js';
+export function getStaticPaths() { return productos.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const c = catDe(p.cat);
+const variantes = p.grupo ? productos.filter((x) => x.grupo === p.grupo) : [];
+const comp = p.complemento ? prodDe(p.complemento) : null;
+const rel = prodsDe(p.cat).filter((x) => x.slug !== p.slug && (!p.grupo || x.grupo !== p.grupo) && x.slug !== p.complemento).slice(0, 4);
+const tono = { Amarilla: '#F2C230', Blanca: '#FFFFFF', Roja: '#CE362B' };
+const sku = 'TFX-' + (productos.indexOf(p) + 101);
+const compTxt = p.cat === 'senales' ? 'Agrega el poste para instalarla' : 'Necesario para instalarlas';
+---
+<Base title={p.nombre} description={p.descripcion} cat={p.cat}>
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Inicio</a> / <a href={`/categoria/${c.slug}/`}>{c.nombre}</a> / {p.nombre}</div>
+    <div class="pdp">
+      <div class="ph">
+        <span class="badge">Precio empresas e instituciones</span>
+        {p.destacado && <span class="badge badge-2">Más vendido</span>}
+        <img src={img(p.img)} alt={p.nombre} width="600" height="600" />
+      </div>
+      <div>
+        <h1>{p.nombre}</h1>
+        <p class="sku">SKU: {sku}</p>
+        <p class="lead">{p.descripcion}</p>
+        <div class="pbox">
+          {p.precio
+            ? <><div class="price">{clp(p.precio)}<small>+ IVA</small></div><div class="price-iva">{clp(conIva(p.precio))} IVA incluido</div></>
+            : <div class="price-na" style="font-size:30px">[PRECIO]</div>}
+        </div>
+        {variantes.length > 1 && (
+          <div class="opt"><span class="lbl">Color: {p.color}</span>
+            <div class="chips">{variantes.map((v) => <a class="chip" href={`/producto/${v.slug}/`} aria-current={v.slug === p.slug ? 'true' : 'false'}><i style={`background:${tono[v.color] || '#ccc'}`}></i>{v.color}</a>)}</div>
+          </div>
+        )}
+        <div class="buyrow">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Menos">−</button><input id="pdp-qty" type="number" min="1" max="9999" value="1" aria-label="Cantidad" data-qin /><button type="button" data-step="1" aria-label="Más">+</button></div>
+          {p.precio && <button class="btn btn-red" data-add-cart={p.slug} data-qty-from="#pdp-qty">Agregar al carro</button>}
+        </div>
+        <div class="buyrow" style="margin-top:10px"><button class="btn btn-out" data-add-quote={p.slug} data-qty-from="#pdp-qty">Agregar al cotizador</button></div>
+        {!p.precio && <p class="only-quote">Precio en actualización: agrégalo al cotizador y te enviamos el valor.</p>}
+
+        {comp && (
+          <div class="plus">
+            <img src={img(comp.img)} alt="" width="72" height="72" loading="lazy" />
+            <div class="t"><small>Complétalo con · {compTxt}</small><a href={`/producto/${comp.slug}/`}>{comp.nombre}</a></div>
+            {comp.precio ? <button class="btn btn-out" data-add-cart={comp.slug}>Agregar</button> : <button class="btn btn-out" data-add-quote={comp.slug}>Cotizar</button>}
+          </div>
+        )}
+
+        <details class="acc" open>
+          <summary>Especificaciones</summary>
+          <div class="in"><ul>{p.specs.map((s) => <li>{s}</li>)}</ul></div>
+        </details>
+        <details class="acc" data-shipcalc data-price={p.precio || 0}>
+          <summary>Calcular envío</summary>
+          <div class="in">
+            {p.precio ? (
+              <>
+                <p style="margin:0 0 10px;font-size:14px;color:#6B6A66">Selecciona tu región para estimar el despacho.</p>
+                <div class="shipcalc">
+                  <label class="sr" for="ship-region">Región</label>
+                  <select id="ship-region"><option value="">Selecciona una región</option></select>
+                  <button type="button" class="btn btn-dark" data-calc-ship>Calcular envío</button>
+                </div>
+                <div class="shipres" data-ship-out aria-live="polite"></div>
+              </>
+            ) : <p style="margin:0;font-size:14px;color:#6B6A66">El despacho se incluye en tu cotización.</p>}
+          </div>
+        </details>
+      </div>
+    </div>
+    {rel.length > 0 && (
+      <section class="sec" style="padding-top:8px">
+        <div class="sec-h"><h2>También en {c.nombre}</h2></div>
+        <div class="grid">{rel.map((x, i) => <Card p={x} i={i} />)}</div>
+      </section>
+    )}
+  </div>
+</Base>

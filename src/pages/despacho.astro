@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import d from '../data/despacho.json';
+---
+<Base title="Despacho">
+  <div class="wrap">
+    <div class="page-h"><h1>Despacho</h1><p>Despachamos a todo Chile. El costo es un porcentaje del valor neto de tu compra según la región, con un mínimo de ${d.minimo.toLocaleString('es-CL')} + IVA.</p></div>
+    <div class="prose">
+      <table style="width:100%;border-collapse:collapse;font-size:14.5px">
+        <thead><tr style="border-bottom:2px solid #1A1B1E;text-align:left"><th style="padding:8px 0">Región</th><th>Costo</th><th>Plazo</th></tr></thead>
+        <tbody>{d.regiones.map((r) => <tr style="border-bottom:1px solid #E4E1DD"><td style="padding:8px 0">{r.nombre}</td><td>{r.pct}% del neto</td><td>{r.dias}</td></tr>)}</tbody>
+      </table>
+      <p style="font-size:13px;color:#6B6A66">Los plazos corren desde la confirmación del pago.</p>
+    </div>
+  </div>
+</Base>

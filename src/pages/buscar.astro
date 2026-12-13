@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { productos } from '../lib.js';
+---
+<Base title="Buscar">
+  <div class="wrap" data-search>
+    <div class="page-h"><h1 data-search-h style="font-size:34px">Buscar</h1></div>
+    <div class="empty" data-search-empty hidden style="margin:16px 0">Prueba con otra palabra, como “tacha”, “cono” o “señal”, o <a class="link" href="/productos/">mira todos los productos</a>.</div>
+    <div class="grid" style="padding:16px 0 56px">{productos.map((p, i) => <div style="display:contents"><Card p={p} i={i} /></div>)}</div>
+  </div>
+</Base>

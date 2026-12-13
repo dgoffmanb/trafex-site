@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Tu cotización">
+  <div class="wrap" style="max-width:980px">
+    <div class="page-h"><h1>Tu cotización</h1><p>Déjanos tus datos y te mandamos la cotización formal por correo a la brevedad (en horario hábil).</p></div>
+    <div data-quote-list style="margin-top:18px"><div class="empty">Cargando…</div></div>
+    <form name="cotizacion" method="POST" data-netlify="true" netlify-honeypot="empresa_web" data-quote-form novalidate hidden style="padding:28px 0 56px">
+      <input type="hidden" name="form-name" value="cotizacion" />
+      <input type="hidden" name="numero" /><input type="hidden" name="productos" /><input type="hidden" name="region_nombre" />
+      <p class="hp"><label>No llenar <input name="empresa_web" /></label></p>
+      <h2 style="font-size:32px;margin-bottom:16px">Tus datos de contacto</h2>
+      <div class="form">
+        <div class="f"><label for="qt-nombre">Nombre <em>*</em></label><input id="qt-nombre" name="nombre" required autocomplete="given-name" /><div class="msg">Ingresa tu nombre.</div></div>
+        <div class="f"><label for="qt-apellido">Apellidos <em>*</em></label><input id="qt-apellido" name="apellidos" required autocomplete="family-name" /><div class="msg">Ingresa tus apellidos.</div></div>
+        <div class="f"><label for="qt-rut">RUT <em>*</em></label><input id="qt-rut" name="rut" required data-rut placeholder="12.345.678-9" /><div class="msg">Ingresa un RUT válido.</div></div>
+        <div class="f"><label for="qt-emp">Empresa <small>(opcional)</small></label><input id="qt-emp" name="empresa" autocomplete="organization" /></div>
+        <div class="f"><label for="qt-cuando">¿Para cuándo lo necesitas? <small>(opcional)</small></label>
+          <select id="qt-cuando" name="para_cuando"><option value="">Selecciona una opción</option><option>Entrega inmediata</option><option>3 a 7 días</option><option>Más de 1 semana</option><option>Más de 1 mes</option></select></div>
+        <div class="f"><label for="qt-region">Región <em>*</em></label><select id="qt-region" name="region" required><option value="">Selecciona tu región</option></select><div class="msg">Selecciona una región.</div></div>
+        <div class="f"><label for="qt-tel">Teléfono <em>*</em></label><input id="qt-tel" name="telefono" type="tel" required autocomplete="tel" placeholder="+56 9 1234 5678" /><div class="msg">Ingresa un teléfono válido.</div></div>
+        <div class="f"><label for="qt-email">Correo electrónico <em>*</em></label><input id="qt-email" name="email" type="email" required autocomplete="email" /><div class="msg">Ingresa un correo válido.</div></div>
+        <div class="f full"><label for="qt-com">Comentarios <small>(opcional)</small></label><textarea id="qt-com" name="comentarios"></textarea></div>
+        <div class="full"><button type="submit" class="btn btn-dark">Solicitar cotización</button>
+          <p data-form-error hidden style="color:#CE362B;font-size:14px">No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.</p></div>
+      </div>
+    </form>
+  </div>
+</Base>

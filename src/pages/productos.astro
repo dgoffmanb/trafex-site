@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { productos } from '../lib.js';
+---
+<Base title="Todos los productos" cat="todos">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Inicio</a> / Todos los productos</div>
+    <div class="cathead">
+      <div><h1>Todos los productos</h1><p>{productos.length} productos</p></div>
+      <label class="sortbar">Ordenar por
+        <select data-sort><option value="">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select>
+      </label>
+    </div>
+    <div class="grid" data-sort-grid style="padding-bottom:56px">{productos.map((p, i) => <Card p={p} i={i} />)}</div>
+  </div>
+</Base>

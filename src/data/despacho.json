@@ -1,0 +1,25 @@
+{
+  "nota": "Porcentaje sobre el valor neto de los productos. Valores de ejemplo: reemplazar por los reales.",
+  "minimo": 3990,
+  "gratisSobre": 0,
+  "regiones": [
+    { "id": "AP", "nombre": "Arica y Parinacota", "pct": 14, "dias": "4 a 6 días hábiles" },
+    { "id": "TA", "nombre": "Tarapacá", "pct": 13, "dias": "4 a 5 días hábiles" },
+    { "id": "AN", "nombre": "Antofagasta", "pct": 12, "dias": "3 a 4 días hábiles" },
+    { "id": "AT", "nombre": "Atacama", "pct": 11, "dias": "3 a 4 días hábiles" },
+    { "id": "CO", "nombre": "Coquimbo", "pct": 10, "dias": "2 a 4 días hábiles" },
+    { "id": "VS", "nombre": "Valparaíso", "pct": 8, "dias": "2 a 3 días hábiles" },
+    { "id": "RM", "nombre": "Metropolitana de Santiago", "pct": 5, "dias": "1 a 2 días hábiles" },
+    { "id": "LI", "nombre": "Libertador General Bernardo O'Higgins", "pct": 8, "dias": "2 a 3 días hábiles" },
+    { "id": "ML", "nombre": "Maule", "pct": 9, "dias": "2 a 3 días hábiles" },
+    { "id": "NB", "nombre": "Ñuble", "pct": 10, "dias": "2 a 4 días hábiles" },
+    { "id": "BI", "nombre": "Biobío", "pct": 10, "dias": "2 a 4 días hábiles" },
+    { "id": "AR", "nombre": "La Araucanía", "pct": 11, "dias": "3 a 4 días hábiles" },
+    { "id": "LR", "nombre": "Los Ríos", "pct": 12, "dias": "3 a 5 días hábiles" },
+    { "id": "LL", "nombre": "Los Lagos", "pct": 12, "dias": "3 a 5 días hábiles" },
+    { "id": "AI", "nombre": "Aysén", "pct": 18, "dias": "5 a 8 días hábiles" },
+    { "id": "MA", "nombre": "Magallanes", "pct": 18, "dias": "5 a 8 días hábiles" }
+  ],
+  "comunasRM": ["Alhué", "Buin", "Calera de Tango", "Cerrillos", "Cerro Navia", "Colina", "Conchalí", "Curacaví", "El Bosque", "El Monte", "Estación Central", "Huechuraba", "Independencia", "Isla de Maipo", "La Cisterna", "La Florida", "La Granja", "La Pintana", "La Reina", "Lampa", "Las Condes", "Lo Barnechea", "Lo Espejo", "Lo Prado", "Macul", "Maipú", "María Pinto", "Melipilla", "Ñuñoa", "Padre Hurtado", "Paine", "Pedro Aguirre Cerda", "Peñaflor", "Peñalolén", "Pirque", "Providencia", "Pudahuel", "Puente Alto", "Quilicura", "Quinta Normal", "Recoleta", "Renca", "San Bernardo", "San Joaquín", "San José de Maipo", "San Miguel", "San Pedro", "San Ramón", "Santiago", "Talagante", "Tiltil", "Vitacura"],
+  "pctComuna": {}
+}

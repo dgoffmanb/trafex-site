@@ -1,0 +1,135 @@
+---
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/600.css';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/800.css';
+import '../styles/global.css';
+import { categorias, productos } from '../lib.js';
+import despacho from '../data/despacho.json';
+const { title, description = 'Tachas, conos, barreras, señales y todo para seguridad vial. Compra o cotiza en línea con despacho a todo Chile.', cat = '' } = Astro.props;
+const fullTitle = title ? `${title} | Trafex` : 'Trafex | Seguridad vial con despacho a todo Chile';
+const mini = productos.map((p) => ({ s: p.slug, n: p.nombre, p: p.precio, i: p.img, c: p.cat }));
+const ship = { min: despacho.minimo, r: despacho.regiones, rm: despacho.comunasRM, pc: despacho.pctComuna };
+const q = Astro.url.searchParams?.get?.('q') ?? '';
+---
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL('/img/og.png', Astro.site)} />
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <b>🚚 Despacho express a todo Chile</b>
+      <nav>
+        <a href="tel:+56900000000">Televentas [TELÉFONO]</a>
+        <a href="/distribuidores/">Sé distribuidor</a>
+        <a href="/contacto/">Contacto</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hdr">
+    <div class="wrap">
+      <button class="burger" aria-label="Abrir menú" aria-expanded="false" data-burger>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="logo" href="/" aria-label="Trafex, ir al inicio"><img src="/img/logo.png" alt="Trafex" width="231" height="30" /></a>
+      <form class="search" action="/buscar/" method="get" role="search">
+        <label class="sr" for="q">Buscar productos</label>
+        <input id="q" name="q" type="search" placeholder="Busca tachas, conos, señales…" value={q} autocomplete="off" />
+        <button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </form>
+      <div class="tools">
+        <a class="tool" href="/contacto/">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <span class="lbl-t"><small>¿Te ayudamos?</small><b>Hablemos</b></span>
+        </a>
+        <a class="tool" href="/cotizador/" data-open-quote>
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="n" data-count-quote>0</span></span>
+          <span class="lbl-t"><small>Mi</small><b>Cotizador</b></span>
+        </a>
+        <a class="tool" href="/carro/" data-open-cart>
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg><span class="n" data-count-cart>0</span></span>
+          <span class="lbl-t"><small>Mi</small><b>Carro</b></span>
+        </a>
+      </div>
+    </div>
+    <nav class="catnav" aria-label="Categorías" data-catnav>
+      <ul>
+        <li><a href="/productos/" aria-current={cat === 'todos' ? 'page' : undefined}>Todos los productos</a></li>
+        {categorias.map((c) => <li><a href={`/categoria/${c.slug}/`} aria-current={cat === c.slug ? 'page' : undefined}>{c.nombre}</a></li>)}
+      </ul>
+    </nav>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img src="/img/logo-blanco.png" alt="Trafex" width="200" height="26" />
+        <p>Te ayudamos a señalizar tu obra, calle o estacionamiento. Compra o cotiza en línea y te lo llevamos a todo Chile.</p>
+      </div>
+      <div>
+        <h4>Productos</h4>
+        <ul>{categorias.slice(0, 6).map((c) => <li><a href={`/categoria/${c.slug}/`}>{c.nombre}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="/despacho/">Despacho</a></li>
+          <li><a href="/cotizador/">Cotizador</a></li>
+          <li><a href="/terminos-y-condiciones/">Términos y condiciones</a></li>
+          <li><a href="/quienes-somos/">Quiénes somos</a></li>
+          <li><a href="/distribuidores/">Sé distribuidor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+56900000000">[TELÉFONO]</a></li>
+          <li><a href="mailto:ventas@trafex.cl">ventas@trafex.cl</a></li>
+          <li>[DIRECCIÓN]</li>
+          <li><a href="/contacto/">Escríbenos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal wrap">© {new Date().getFullYear()} Trafex. Precios en pesos chilenos. Los valores + IVA son netos.</div>
+  </footer>
+
+  <!-- carro lateral -->
+  <div class="scrim" data-scrim></div>
+  <aside class="drawer" data-drawer aria-label="Tu carro" aria-hidden="true">
+    <header><h2>Tu carro</h2><button class="x" data-close aria-label="Cerrar">×</button></header>
+    <div class="items" data-drawer-items></div>
+    <footer data-drawer-foot>
+      <div class="r"><span>Subtotal <small>+ IVA</small></span><span data-drawer-sub>$0</span></div>
+      <a class="btn btn-red btn-block" href="/checkout/">Finalizar compra</a>
+      <a class="btn btn-out btn-block" href="/carro/">Ver carro</a>
+    </footer>
+  </aside>
+
+  <!-- cotizador emergente -->
+  <div class="modal" data-qmodal role="dialog" aria-modal="true" aria-labelledby="qm-t" aria-hidden="true">
+    <button class="x" data-close aria-label="Cerrar">×</button>
+    <h2 id="qm-t">Tu cotización</h2>
+    <p class="sub">Cuando envíes tu solicitud, te respondemos por correo a la brevedad (en horario hábil).</p>
+    <div data-qmodal-items></div>
+    <div class="acts">
+      <button class="btn btn-out" data-close>Seguir mirando</button>
+      <a class="btn btn-dark" href="/cotizador/">Continuar con la cotización</a>
+    </div>
+  </div>
+
+  <script type="application/json" id="tfx-data" set:html={JSON.stringify({ p: mini, ship })}></script>
+  <script is:inline src="/js/store.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { categorias, productos, prodsDe, img } from '../lib.js';
+const top = productos.filter((p) => p.destacado);
+const mas = [...top, ...productos.filter((p) => !p.destacado && !p.grupo && p.img !== 'sin-foto')].slice(0, 8);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Señaliza tu obra, calle o estacionamiento <span>sin complicarte</span></h1>
+        <p>Tachas, conos, barreras y señales listas para despacho. Cómpralas en minutos o pídenos una cotización y te asesoramos gratis.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="/productos/">Ver productos</a>
+          <a class="btn btn-out" href="/cotizador/">Cotiza aquí</a>
+        </div>
+      </div>
+      <div class="hero-imgs">
+        <a href="/categoria/tachas/"><img src={img('tacha')} alt="Tachas reflectantes" width="600" height="600" /><span>Tachas</span></a>
+        <a href="/categoria/conos/"><img src={img('cono')} alt="Conos viales" width="600" height="600" /><span>Conos</span></a>
+        <a href="/categoria/senales/"><img src={img('s60')} alt="Señales de tránsito" width="600" height="600" /><span>Señales</span></a>
+        <a href="/categoria/barreras/"><img src={img('expandible')} alt="Barreras" width="600" height="600" /><span>Barreras</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><h2>Categorías</h2><a class="link" href="/productos/">Ver todo →</a></div>
+      <div class="cats">
+        {categorias.map((c) => (
+          <a class="cat" href={`/categoria/${c.slug}/`}>
+            <img src={img(c.img)} alt="" width="76" height="76" loading="lazy" />
+            <span><b>{c.nombre}</b><small>{prodsDe(c.slug).length} productos →</small></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band">
+    <div class="wrap">
+      <div class="sec-h"><h2>Lo más vendido</h2><a class="link" href="/productos/">Ver todo →</a></div>
+      <div class="grid">{mas.map((p, i) => <Card p={p} i={i} />)}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap duo">
+      <div class="panel">
+        <h3>¿Compras para tu empresa?</h3>
+        <p>Arma tu cotizador con lo que necesitas y te enviamos la cotización formal por correo. Si tienes dudas sobre qué producto usar, te asesoramos sin costo.</p>
+        <a class="btn btn-dark" href="/cotizador/">Ir al cotizador</a>
+      </div>
+      <div class="panel">
+        <h3>Te lo llevamos a todo Chile</h3>
+        <p>Calcula el envío directo en cada producto. En Santiago llega en 1 a 2 días hábiles.</p>
+        <a class="btn btn-out" href="/despacho/">Ver despacho</a>
+      </div>
+    </div>
+  </section>
+</Base>

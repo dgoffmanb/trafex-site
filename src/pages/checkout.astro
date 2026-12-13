@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Finalizar compra">
+  <div class="wrap">
+    <div class="page-h"><h1>Finalizar compra</h1><p>Completa tus datos de despacho y facturación.</p></div>
+    <div data-co-wrap>
+      <form class="two" name="pedido" method="POST" data-netlify="true" netlify-honeypot="empresa_web" data-checkout novalidate>
+        <input type="hidden" name="form-name" value="pedido" />
+        <input type="hidden" name="numero" /><input type="hidden" name="detalle" /><input type="hidden" name="subtotal_neto" />
+        <input type="hidden" name="despacho_neto" /><input type="hidden" name="iva" /><input type="hidden" name="total" /><input type="hidden" name="comuna_final" /><input type="hidden" name="region_nombre" />
+        <p class="hp"><label>No llenar <input name="empresa_web" /></label></p>
+        <div>
+          <div class="box">
+            <h2>1. Tus datos</h2>
+            <div class="form">
+              <div class="f"><label for="co-nombre">Nombre <em>*</em></label><input id="co-nombre" name="nombre" required autocomplete="given-name" /><div class="msg">Ingresa tu nombre.</div></div>
+              <div class="f"><label for="co-apellido">Apellidos <em>*</em></label><input id="co-apellido" name="apellidos" required autocomplete="family-name" /><div class="msg">Ingresa tus apellidos.</div></div>
+              <div class="f"><label for="co-rut">RUT <em>*</em></label><input id="co-rut" name="rut" required data-rut placeholder="12.345.678-9" /><div class="msg">Ingresa un RUT válido.</div></div>
+              <div class="f"><label for="co-tel">Teléfono <em>*</em></label><input id="co-tel" name="telefono" type="tel" required autocomplete="tel" placeholder="+56 9 1234 5678" /><div class="msg">Ingresa un teléfono válido.</div></div>
+              <div class="f full"><label for="co-email">Correo electrónico <em>*</em></label><input id="co-email" name="email" type="email" required autocomplete="email" /><div class="msg">Ingresa un correo válido.</div></div>
+            </div>
+          </div>
+          <div class="box">
+            <h2>2. Despacho</h2>
+            <div class="form">
+              <div class="f"><label for="co-region">Región <em>*</em></label><select id="co-region" name="region" required><option value="">Selecciona tu región</option></select><div class="msg">Selecciona una región.</div></div>
+              <div class="f" data-comuna-rm hidden><label for="co-comuna-rm">Comuna <em>*</em></label><select id="co-comuna-rm" name="comuna_rm"><option value="">Selecciona tu comuna</option></select><div class="msg">Selecciona una comuna.</div></div>
+              <div class="f" data-comuna-txt><label for="co-comuna">Comuna <em>*</em></label><input id="co-comuna" name="comuna" autocomplete="address-level2" /><div class="msg">Ingresa tu comuna.</div></div>
+              <div class="f full"><label for="co-dir">Dirección <em>*</em></label><input id="co-dir" name="direccion" required autocomplete="street-address" placeholder="Calle, número, depto. u oficina" /><div class="msg">Ingresa la dirección de entrega.</div></div>
+              <div class="f full"><label for="co-notas">Notas para el despacho <small>(opcional)</small></label><textarea id="co-notas" name="notas" placeholder="Horario de recepción, referencias, etc."></textarea></div>
+            </div>
+          </div>
+          <div class="box">
+            <h2>3. Documento</h2>
+            <div class="radios">
+              <label><input type="radio" name="documento" value="Boleta" checked /> Boleta</label>
+              <label><input type="radio" name="documento" value="Factura" /> Factura</label>
+            </div>
+            <div class="form" data-factura hidden style="margin-top:14px">
+              <div class="f"><label for="co-rs">Razón social <em>*</em></label><input id="co-rs" name="razon_social" autocomplete="organization" /><div class="msg">Ingresa la razón social.</div></div>
+              <div class="f"><label for="co-rute">RUT empresa <em>*</em></label><input id="co-rute" name="rut_empresa" data-rut placeholder="76.123.456-7" /><div class="msg">Ingresa un RUT válido.</div></div>
+              <div class="f full"><label for="co-giro">Giro <em>*</em></label><input id="co-giro" name="giro" /><div class="msg">Ingresa el giro.</div></div>
+            </div>
+          </div>
+        </div>
+        <aside class="sum">
+          <h2>Tu pedido</h2>
+          <div data-co-sum></div>
+          <div class="alert"><b>Pago:</b> al confirmar te enviamos el detalle y los datos para pagar. El pago en línea estará disponible pronto.</div>
+          <button type="submit" class="btn btn-red btn-block">Confirmar pedido</button>
+          <p class="note" data-form-error hidden style="color:#CE362B">No pudimos enviar tu pedido. Revisa tu conexión e inténtalo de nuevo.</p>
+          <p class="note">Al confirmar aceptas los <a class="link" href="/terminos-y-condiciones/" target="_blank">términos y condiciones</a>.</p>
+        </aside>
+      </form>
+    </div>
+  </div>
+</Base>

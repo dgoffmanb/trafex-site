@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Sé distribuidor">
+  <div class="wrap" style="max-width:900px">
+    <div class="page-h"><h1>Sé distribuidor</h1><p>¿Vendes productos de seguridad vial o ferretería? Cuéntanos sobre tu empresa y te contactamos con condiciones para distribuidores.</p></div>
+    <form name="distribuidores" method="POST" action="/mensaje-enviado/" data-netlify="true" netlify-honeypot="empresa_web" data-simple-form novalidate style="padding:20px 0 56px">
+      <input type="hidden" name="form-name" value="distribuidores" />
+      <p class="hp"><label>No llenar <input name="empresa_web" /></label></p>
+      <div class="form">
+        <div class="f"><label for="ds-emp">Empresa <em>*</em></label><input id="ds-emp" name="empresa" required autocomplete="organization" /><div class="msg">Ingresa la empresa.</div></div>
+        <div class="f"><label for="ds-rut">RUT empresa <em>*</em></label><input id="ds-rut" name="rut_empresa" required data-rut /><div class="msg">Ingresa un RUT válido.</div></div>
+        <div class="f"><label for="ds-n">Nombre de contacto <em>*</em></label><input id="ds-n" name="nombre" required autocomplete="name" /><div class="msg">Ingresa tu nombre.</div></div>
+        <div class="f"><label for="ds-c">Ciudad <em>*</em></label><input id="ds-c" name="ciudad" required /><div class="msg">Ingresa la ciudad.</div></div>
+        <div class="f"><label for="ds-t">Teléfono <em>*</em></label><input id="ds-t" name="telefono" type="tel" required autocomplete="tel" /><div class="msg">Ingresa un teléfono válido.</div></div>
+        <div class="f"><label for="ds-e">Correo electrónico <em>*</em></label><input id="ds-e" name="email" type="email" required autocomplete="email" /><div class="msg">Ingresa un correo válido.</div></div>
+        <div class="f full"><label for="ds-m">Cuéntanos sobre tu negocio <small>(opcional)</small></label><textarea id="ds-m" name="mensaje"></textarea></div>
+        <div class="full"><button type="submit" class="btn btn-red">Enviar</button><p data-form-error hidden style="color:#CE362B;font-size:14px">No pudimos enviar el formulario. Inténtalo de nuevo.</p></div>
+      </div>
+    </form>
+  </div>
+</Base>

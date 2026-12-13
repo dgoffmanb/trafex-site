@@ -1,0 +1,22 @@
+---
+import { clp, conIva, img } from '../lib.js';
+const { p, i = 0 } = Astro.props;
+const url = `/producto/${p.slug}/`;
+---
+<article class="card" data-card data-price={p.precio ?? ''} data-name={p.nombre} data-cat={p.cat} data-i={i}>
+  <a class="ph" href={url} tabindex="-1" aria-hidden="true">
+    <span class="badge">Precio empresas e instituciones</span>
+    {p.destacado && <span class="badge badge-2">Más vendido</span>}
+    <img src={img(p.img)} alt={p.nombre} width="600" height="600" loading="lazy" />
+  </a>
+  <div class="body">
+    <h3><a href={url}>{p.nombre}</a></h3>
+    {p.precio
+      ? <><div class="price">{clp(p.precio)}<small>+ IVA</small></div><div class="price-iva">{clp(conIva(p.precio))} IVA incluido</div></>
+      : <div class="price-na">[PRECIO]</div>}
+    <div class="acts">
+      {p.precio && <button class="btn btn-red" data-add-cart={p.slug}>Agregar al carro</button>}
+      <button class="btn btn-out" data-add-quote={p.slug}>Agregar al cotizador</button>
+    </div>
+  </div>
+</article>

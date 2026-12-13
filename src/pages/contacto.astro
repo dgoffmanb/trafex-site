@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Contacto">
+  <div class="wrap two" style="padding-top:8px">
+    <div>
+      <div class="page-h" style="padding-top:16px"><h1>Contacto</h1><p>Escríbenos y te respondemos a la brevedad en horario hábil.</p></div>
+      <form name="contacto" method="POST" action="/mensaje-enviado/" data-netlify="true" netlify-honeypot="empresa_web" data-simple-form novalidate style="margin-top:18px">
+        <input type="hidden" name="form-name" value="contacto" />
+        <p class="hp"><label>No llenar <input name="empresa_web" /></label></p>
+        <div class="form">
+          <div class="f"><label for="ct-n">Nombre <em>*</em></label><input id="ct-n" name="nombre" required autocomplete="name" /><div class="msg">Ingresa tu nombre.</div></div>
+          <div class="f"><label for="ct-e">Correo electrónico <em>*</em></label><input id="ct-e" name="email" type="email" required autocomplete="email" /><div class="msg">Ingresa un correo válido.</div></div>
+          <div class="f"><label for="ct-t">Teléfono <small>(opcional)</small></label><input id="ct-t" name="telefono" type="tel" autocomplete="tel" /><div class="msg">Ingresa un teléfono válido.</div></div>
+          <div class="f"><label for="ct-emp">Empresa <small>(opcional)</small></label><input id="ct-emp" name="empresa" autocomplete="organization" /></div>
+          <div class="f full"><label for="ct-m">Mensaje <em>*</em></label><textarea id="ct-m" name="mensaje" required></textarea><div class="msg">Escribe tu mensaje.</div></div>
+          <div class="full"><button type="submit" class="btn btn-red">Enviar mensaje</button><p data-form-error hidden style="color:#CE362B;font-size:14px">No pudimos enviar tu mensaje. Inténtalo de nuevo.</p></div>
+        </div>
+      </form>
+    </div>
+    <aside class="sum" style="margin-top:24px">
+      <h2>Datos de contacto</h2>
+      <div class="r"><span>Televentas</span><a class="link" href="tel:+56900000000">[TELÉFONO]</a></div>
+      <div class="r"><span>Correo</span><a class="link" href="mailto:ventas@trafex.cl">ventas@trafex.cl</a></div>
+      <div class="r"><span>Dirección</span><span>[DIRECCIÓN]</span></div>
+      <div class="r"><span>Horario</span><span>Lun a vie, 9:00 a 18:00</span></div>
+    </aside>
+  </div>
+</Base>

@@ -1,0 +1,10 @@
+import cat from './data/catalogo.json';
+export const categorias = cat.categorias;
+export const productos = cat.productos;
+export const IVA = 0.19;
+export const clp = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+export const conIva = (n) => Math.round(n * (1 + IVA));
+export const img = (k) => `/img/p/${k}.webp`;
+export const catDe = (slug) => categorias.find((c) => c.slug === slug);
+export const prodDe = (slug) => productos.find((p) => p.slug === slug);
+export const prodsDe = (cslug) => productos.filter((p) => p.cat === cslug);

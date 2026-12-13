@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Pedido recibido">
+  <div class="wrap" style="max-width:760px;padding:40px 24px 64px" data-order-done>
+    <div class="ok-ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h1 style="font-size:44px">¡Recibimos tu pedido!</h1>
+    <div data-o-box>
+      <p>Pedido <b data-o-n></b> por <b data-o-total></b> (IVA incluido).</p>
+      <p>Te enviaremos a <b data-o-email></b> el detalle y los datos para pagar. Despachamos una vez confirmado el pago.</p>
+      <div class="box" style="margin-top:18px"><h2>Detalle</h2><div data-o-lines></div></div>
+    </div>
+    <a class="btn btn-red" href="/productos/">Seguir comprando</a>
+  </div>
+</Base>
