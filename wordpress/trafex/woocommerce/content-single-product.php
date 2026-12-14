@@ -49,6 +49,13 @@ $gallery = array_filter( array_merge( array( $product->get_image_id() ), $produc
 			<div class="buyrow"><?php do_action( 'woocommerce_after_add_to_cart_button' ); ?></div>
 			<p class="only-quote"><?php echo tfx_quote_only() ? 'Agrégalo al cotizador y te enviamos el precio por correo.' : 'Precio en actualización: agrégalo al cotizador y te enviamos el valor.'; ?></p>
 		<?php endif; ?>
+		<div class="pdp-contact">
+			<p class="pc-t"><?php echo tfx_icon( 'chat' ); // phpcs:ignore ?>¿Tienes dudas sobre este producto? Te asesoramos.</p>
+			<div class="pc-l">
+				<a href="tel:<?php echo esc_attr( tfx_opt( 'tfx_phone_link' ) ); ?>"><?php echo tfx_icon( 'phone' ); // phpcs:ignore ?><span><small>Llámanos</small><?php echo esc_html( tfx_opt( 'tfx_phone' ) ); ?></span></a>
+				<a href="mailto:<?php echo esc_attr( tfx_opt( 'tfx_email' ) ); ?>?subject=<?php echo rawurlencode( 'Consulta: ' . $product->get_name() ); ?>"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span><small>Escríbenos</small><?php echo esc_html( tfx_opt( 'tfx_email' ) ); ?></span></a>
+			</div>
+		</div>
 		<?php tfx_complement( $product ); ?>
 		<?php if ( $product->get_description() ) : ?>
 		<details class="acc" open><summary>Especificaciones</summary><div class="in"><?php the_content(); ?></div></details>
