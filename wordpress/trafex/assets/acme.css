@@ -255,3 +255,23 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .pdp .ph{border-radius:8px}
 .acc{border-radius:8px}
 .shipcalc .btn{border-radius:var(--r)}
+
+/* hero 2: una sola foto de ruta, sin compartimientos */
+.h-top{display:block}
+.hero2{position:relative;border-radius:10px;overflow:hidden;min-height:420px;display:flex;align-items:center;background:#15181D var(--bg) center 62%/cover no-repeat}
+.hero2::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,16,20,.92) 0%,rgba(14,16,20,.78) 38%,rgba(14,16,20,.15) 70%,rgba(14,16,20,0) 100%)}
+.hero2 .pt{position:relative;max-width:560px;padding:44px 48px;display:flex;flex-direction:column;gap:12px;color:#fff}
+.hero2 .eyebrow{margin:0;font-family:var(--cond);font-weight:700;font-size:16px;color:#F2C300}
+.hero2 h1{font-size:56px;line-height:.98;color:#fff}
+.hero2 h1 span{color:#FF5A4F}
+.hero2 .pp{margin:0;font-size:17px;line-height:1.45;color:rgba(255,255,255,.9);max-width:460px}
+.hero2 .ctas{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.btn-ghost{background:transparent;color:#fff;border:2px solid #fff}
+.btn-ghost:hover{background:#fff;color:var(--ink)}
+@media (max-width:860px){
+  .hero2{min-height:0;background-position:70% center}
+  .hero2::before{background:linear-gradient(180deg,rgba(14,16,20,.88),rgba(14,16,20,.7))}
+  .hero2 .pt{padding:30px 22px}
+  .hero2 h1{font-size:36px}
+  .hero2 .pp{font-size:15.5px}
+}

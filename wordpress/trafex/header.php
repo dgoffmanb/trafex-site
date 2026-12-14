@@ -37,7 +37,6 @@
 	<nav class="catnav" aria-label="Categorías" data-catnav>
 		<ul>
 			<li class="cn-all"><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"<?php echo is_shop() ? ' aria-current="page"' : ''; ?>><?php echo tfx_icon( 'grid' ); // phpcs:ignore ?>Todos los productos</a></li>
-			<li class="cn-pill"><a href="<?php echo esc_url( tfx_quote_url() ); ?>"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?>Cotizar</a></li>
 			<?php foreach ( tfx_categories() as $t ) : ?>
 				<li><a href="<?php echo esc_url( get_term_link( $t ) ); ?>"<?php echo is_product_category( $t->slug ) ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $t->name ); ?></a></li>
 			<?php endforeach; ?>

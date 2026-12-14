@@ -10,28 +10,13 @@ $quote = tfx_quote_url();
 $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src="' . esc_url( $u ) . '" alt="" loading="eager">' : ''; };
 ?>
 <section class="wrap h-top">
-	<a class="promo promo-hero" href="<?php echo esc_url( $shop ); ?>">
+	<div class="hero2" style="--bg:url(<?php echo esc_url( get_template_directory_uri() . '/assets/img/hero-ruta.webp' ); ?>)">
 		<div class="pt">
 			<p class="eyebrow">Seguridad vial para obras, calles y estacionamientos</p>
 			<h1><?php echo wp_kses_post( tfx_opt( 'tfx_hero_title' ) ); ?></h1>
 			<p class="pp"><?php echo esc_html( tfx_opt( 'tfx_hero_text' ) ); ?></p>
-			<span class="pill pill-white">Ver productos <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></span>
+			<div class="ctas"><a class="btn btn-red" href="<?php echo esc_url( $shop ); ?>">Ver productos</a><a class="btn btn-ghost" href="<?php echo esc_url( $quote ); ?>">Cotiza aquí</a></div>
 		</div>
-		<div class="pimgs">
-			<span class="pi pi-1"><?php echo $img( 'cono-vial-70-cm' ); // phpcs:ignore ?></span>
-			<span class="pi pi-2"><?php echo $img( 'barrera-plastica-expandible' ); // phpcs:ignore ?></span>
-			<span class="pi pi-3"><?php echo $img( 'tacha-reflectante-bidireccional-amarilla' ); // phpcs:ignore ?></span>
-		</div>
-	</a>
-	<div class="h-side">
-		<a class="promo promo-red" href="<?php echo esc_url( $quote ); ?>">
-			<div class="pt"><p class="eyebrow">Empresas e instituciones</p><h2>Cotiza en minutos</h2><p class="pp">Arma tu lista y te enviamos la cotización formal por correo.</p><span class="pill">Ir al cotizador <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></span></div>
-			<span class="pi"><?php echo $img( 'tacha-solar-led-amarilla' ); // phpcs:ignore ?></span>
-		</a>
-		<a class="promo promo-dark" href="<?php echo esc_url( home_url( '/despacho/' ) ); ?>">
-			<div class="pt"><p class="eyebrow">Despacho a todo Chile</p><h2>En Santiago, en 1 a 2 días hábiles</h2><span class="pill">Ver despacho <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></span></div>
-			<span class="pi"><?php echo $img( 'tambor-de-senalizacion' ); // phpcs:ignore ?></span>
-		</a>
 	</div>
 </section>
 
