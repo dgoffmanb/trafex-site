@@ -10,6 +10,7 @@
 <div class="topbar"><div class="wrap">
 	<div class="tb-l">
 		<span><?php echo tfx_icon( 'truck' ); // phpcs:ignore ?><?php echo esc_html( tfx_opt( 'tfx_topbar' ) ); ?></span>
+		<span class="tb-eta"><?php echo tfx_icon( 'clock' ); // phpcs:ignore ?>Entrega en 1 a 2 días hábiles</span>
 	</div>
 	<nav class="tb-r" aria-label="Enlaces rápidos">
 		<a href="tel:<?php echo esc_attr( tfx_opt( 'tfx_phone_link' ) ); ?>"><?php echo tfx_icon( 'phone' ); // phpcs:ignore ?>Mesa Central <?php echo esc_html( tfx_opt( 'tfx_phone' ) ); ?></a>
