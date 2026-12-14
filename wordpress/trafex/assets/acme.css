@@ -376,3 +376,6 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 /* "express" solo en el celular */
 .topbar .tb-x{display:none}
 @media (max-width:520px){.topbar .tb-x{display:inline}}
+.topbar .tb-l span span{display:inline;gap:0}
+.topbar .tb-l span .tb-x{display:none}
+@media (max-width:520px){.topbar .tb-l span .tb-x{display:inline}}

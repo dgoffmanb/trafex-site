@@ -46,7 +46,7 @@ class TQ_Settings {
 			'ship_min'        => 3990,
 			'ship_free_over'  => 0,
 			'ship_label'      => 'Despacho a domicilio',
-			'delivery_text'   => '1 a 2 días hábiles en Santiago, 2 a 8 en regiones',
+			'delivery_text'   => '1 a 2 días hábiles en Santiago, 2 a 5 en regiones',
 			'ship_regions'    => $r,
 			'ship_comunas'    => '',
 		);
