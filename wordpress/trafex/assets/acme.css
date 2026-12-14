@@ -333,3 +333,12 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .pdp-contact a svg{width:22px;height:22px;flex:none;color:var(--ink)}
 .pdp-contact a:hover{border-color:#16181C}
 @media (max-width:560px){.pdp-contact .pc-l{grid-template-columns:1fr}}
+/* enlace a EGSA en el menú, a la derecha bajo "Mi cotización" */
+.catnav .cn-egsa{margin-left:auto}
+.catnav .cn-egsa a{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--mute);gap:6px}
+.catnav .cn-egsa a b{color:var(--ink);font-weight:700}
+.catnav .cn-egsa a svg{width:12px;height:12px}
+.catnav .cn-egsa a:hover{background:none!important;color:var(--ink)!important}
+.catnav .cn-egsa a:hover b{text-decoration:underline}
+@media (max-width:1180px){.catnav .cn-egsa{display:none}}
+@media (max-width:860px){.catnav.open .cn-egsa{display:flex;margin-left:0}}

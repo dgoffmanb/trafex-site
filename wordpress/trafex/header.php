@@ -40,6 +40,7 @@
 			<?php foreach ( tfx_categories() as $t ) : ?>
 				<li><a href="<?php echo esc_url( get_term_link( $t ) ); ?>"<?php echo is_product_category( $t->slug ) ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $t->name ); ?></a></li>
 			<?php endforeach; ?>
+			<li class="cn-egsa"><a href="https://www.egsa.cl" target="_blank" rel="noopener">¿Proyectos viales? <b>Visita EGSA</b> <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></a></li>
 		</ul>
 	</nav>
 </header>
