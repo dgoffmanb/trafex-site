@@ -283,3 +283,4 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .card .tq-sec:hover{background:var(--navy)!important;color:#fff!important}
 .card .tq-sec svg{width:18px;height:18px}
 @media (max-width:860px){.card .tq-sec{font-size:14.5px;height:38px}.card .tq-sec svg{display:none}}
+#mas-vendidos{padding-bottom:48px}

@@ -50,15 +50,4 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 	<?php foreach ( $featured as $p ) { $GLOBALS['product'] = $p; $GLOBALS['post'] = get_post( $p->get_id() ); setup_postdata( $GLOBALS['post'] ); wc_get_template_part( 'content', 'product' ); } wp_reset_postdata(); ?>
 	</div>
 </section>
-
-<section class="wrap duo2">
-	<a class="promo promo-dark" href="<?php echo esc_url( home_url( '/distribuidores/' ) ); ?>">
-		<div class="pt"><p class="eyebrow">Para ferreterías y distribuidores</p><h2>Vende Trafex en tu negocio</h2><p class="pp">Precio de distribuidor y despacho a todo Chile.</p><span class="pill">Quiero ser distribuidor <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></span></div>
-		<span class="pi"><?php echo $img( 'barrera-plastica-new-jersey' ); // phpcs:ignore ?></span>
-	</a>
-	<a class="promo promo-red" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">
-		<div class="pt"><p class="eyebrow">Asesoría sin costo</p><h2>¿No sabes qué producto usar?</h2><p class="pp">Cuéntanos tu obra y te recomendamos lo que necesitas.</p><span class="pill">Escríbenos <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></span></div>
-		<span class="pi"><?php echo $img( 'senal-velocidad-maxima-30' ); // phpcs:ignore ?></span>
-	</a>
-</section>
 <?php get_footer();
