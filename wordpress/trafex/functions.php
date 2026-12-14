@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFX_VER', '1.4.3' );
+define( 'TFX_VER', '1.4.4' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -38,8 +38,8 @@ add_action( 'wp_head', function () {
 function tfx_opt( $k ) {
 	$d = array(
 		'tfx_topbar'      => 'Despacho a todo Chile',
-		'tfx_phone'       => '[TELÉFONO]',
-		'tfx_phone_link'  => '+56900000000',
+		'tfx_phone'       => '+56 2 2738 5360',
+		'tfx_phone_link'  => '+56227385360',
 		'tfx_email'       => 'ventas@trafex.cl',
 		'tfx_address'     => '[DIRECCIÓN]',
 		'tfx_hero_title'  => 'Señaliza tu obra, calle o estacionamiento <span>sin complicarte</span>',
