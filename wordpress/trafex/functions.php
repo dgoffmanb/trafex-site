@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFX_VER', '1.5.7' );
+define( 'TFX_VER', '1.5.8' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -41,7 +41,7 @@ function tfx_opt( $k ) {
 		'tfx_phone'       => '+56 2 2738 5360',
 		'tfx_phone_link'  => '+56227385360',
 		'tfx_email'       => 'ventas@trafex.cl',
-		'tfx_address'     => '[DIRECCIÓN]',
+		'tfx_address'     => 'San Ignacio 080, Bodega F, Quilicura',
 		'tfx_hero_title'  => 'Señaliza tu obra, calle o estacionamiento <span>sin complicarte</span>',
 		'tfx_hero_text'   => 'Tachas, conos, barreras y señales con despacho a todo Chile. Arma tu cotización en minutos y te respondemos por correo.',
 		'tfx_footer_text' => 'Te ayudamos a señalizar tu obra, calle o estacionamiento. Cotiza en línea y te lo llevamos a todo Chile.',
