@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFX_VER', '1.4.0' );
+define( 'TFX_VER', '1.4.1' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -30,7 +30,7 @@ add_action( 'wp_enqueue_scripts', function () {
 add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
 
 add_action( 'wp_head', function () {
-	echo '<link rel="icon" type="image/png" href="' . esc_url( get_template_directory_uri() . '/assets/img/favicon.png' ) . '">' . "\n";
+	echo '<link rel="icon" type="image/png" href="' . esc_url( get_template_directory_uri() . '/assets/img/trafex-favicon.png' ) . '">' . "\n";
 	echo '<link rel="preload" href="' . esc_url( get_template_directory_uri() . '/assets/fonts/source-sans-3-latin-400-normal.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 }, 2 );
 

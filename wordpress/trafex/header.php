@@ -20,7 +20,7 @@
 <header class="hdr">
 	<div class="wrap hdr-main">
 		<button class="burger" aria-label="Abrir menú" aria-expanded="false" data-burger><?php echo tfx_icon( 'menu' ); // phpcs:ignore ?></button>
-		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Trafex, ir al inicio"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo.png' ); ?>" alt="Trafex" width="231" height="30"></a>
+		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Trafex, ir al inicio"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/trafex-logo.png' ); ?>" alt="Trafex" width="231" height="30"></a>
 		<form class="search" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get" role="search">
 			<label class="screen-reader-text" for="q">Buscar productos</label>
 			<input id="q" name="s" type="search" placeholder="Busca tachas, conos, señales…" value="<?php echo esc_attr( get_search_query() ); ?>" autocomplete="off">

@@ -2,7 +2,7 @@
 <footer class="foot">
 	<div class="wrap">
 		<div>
-			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-blanco.png' ); ?>" alt="Trafex" width="200" height="26">
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/trafex-logo-blanco.png' ); ?>" alt="Trafex" width="200" height="26">
 			<p><?php echo esc_html( tfx_opt( 'tfx_footer_text' ) ); ?></p>
 		</div>
 		<div>
