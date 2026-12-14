@@ -11,7 +11,7 @@ $gallery = array_filter( array_merge( array( $product->get_image_id() ), $produc
 <div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'pdp', $product ); ?>>
 	<div>
 		<div class="ph">
-			<span class="badge">Precio empresas e instituciones</span>
+			<?php if ( ! tfx_quote_only() ) : ?><span class="badge">Precio empresas e instituciones</span><?php endif; ?>
 			<?php if ( $product->is_featured() ) : ?><span class="badge badge-2">Más vendido</span><?php endif; ?>
 			<?php echo $product->get_image( 'woocommerce_single', array( 'data-main' => '1' ) ); // phpcs:ignore ?>
 		</div>
@@ -27,7 +27,7 @@ $gallery = array_filter( array_merge( array( $product->get_image_id() ), $produc
 		<h1><?php the_title(); ?></h1>
 		<?php if ( $product->get_sku() ) : ?><p class="sku">SKU: <?php echo esc_html( $product->get_sku() ); ?></p><?php endif; ?>
 		<div class="lead woocommerce-product-details__short-description"><?php echo apply_filters( 'woocommerce_short_description', $product->get_short_description() ); // phpcs:ignore ?></div>
-		<div class="pbox"><?php echo $product->get_price_html(); // phpcs:ignore ?></div>
+		<?php if ( ! tfx_quote_only() ) : ?><div class="pbox"><?php echo $product->get_price_html(); // phpcs:ignore ?></div><?php endif; ?>
 		<?php
 		$grupo = $product->get_meta( '_tq_grupo' );
 		if ( $grupo ) {
@@ -46,7 +46,7 @@ $gallery = array_filter( array_merge( array( $product->get_image_id() ), $produc
 		<?php woocommerce_template_single_add_to_cart(); ?>
 		<?php if ( ! $product->is_purchasable() ) : ?>
 			<div class="buyrow"><?php do_action( 'woocommerce_after_add_to_cart_button' ); ?></div>
-			<p class="only-quote">Precio en actualización: agrégalo al cotizador y te enviamos el valor.</p>
+			<p class="only-quote"><?php echo tfx_quote_only() ? 'Agrégalo al cotizador y te enviamos el precio por correo.' : 'Precio en actualización: agrégalo al cotizador y te enviamos el valor.'; ?></p>
 		<?php endif; ?>
 		<?php tfx_complement( $product ); ?>
 		<?php if ( $product->get_description() ) : ?>

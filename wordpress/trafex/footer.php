@@ -30,13 +30,15 @@
 			</ul>
 		</div>
 	</div>
-	<div class="legal wrap">© <?php echo esc_html( wp_date( 'Y' ) ); ?> Trafex. Precios en pesos chilenos. Los valores + IVA son netos.</div>
+	<div class="legal wrap">© <?php echo esc_html( wp_date( 'Y' ) ); ?> Trafex.<?php if ( ! tfx_quote_only() ) : ?> Precios en pesos chilenos. Los valores + IVA son netos.<?php endif; ?></div>
 </footer>
+<?php if ( ! tfx_quote_only() ) : ?>
 <div class="scrim" data-scrim></div>
 <aside class="drawer tfx-drawer" data-drawer aria-label="Tu carro" aria-hidden="true">
 	<header><h2>Tu carro</h2><button class="x" data-close aria-label="Cerrar">×</button></header>
 	<div class="widget_shopping_cart_content"><?php woocommerce_mini_cart(); ?></div>
 </aside>
+<?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>

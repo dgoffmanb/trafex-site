@@ -38,6 +38,7 @@ class TQ_Settings {
 			$r[ $code ] = array( 'pct' => $v[0], 'dias' => $v[1] );
 		}
 		return array(
+			'store_mode'      => 'cotizador',
 			'quote_emails'    => get_option( 'admin_email' ),
 			'show_prices'     => 1,
 			'floating_button' => 1,
@@ -48,6 +49,11 @@ class TQ_Settings {
 			'ship_regions'    => $r,
 			'ship_comunas'    => '',
 		);
+	}
+
+	/** Solo cotizador: sin precios, sin carro ni checkout. */
+	public static function quote_only() {
+		return 'tienda' !== self::get( 'store_mode' );
 	}
 
 	public static function get( $key = null ) {
@@ -70,6 +76,13 @@ class TQ_Settings {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php wp_nonce_field( 'tq_save_settings' ); ?>
 				<input type="hidden" name="action" value="tq_save_settings">
+
+				<h2>Modo de la tienda</h2>
+				<table class="form-table">
+					<tr><th>¿Cómo vende el sitio?</th>
+						<td><label><input type="radio" name="store_mode" value="cotizador" <?php checked( 'tienda' !== $s['store_mode'] ); ?>> Solo cotizador: sin precios ni carro, cada producto tiene "Agregar al cotizador"</label><br>
+						<label><input type="radio" name="store_mode" value="tienda" <?php checked( 'tienda' === $s['store_mode'] ); ?>> Tienda: muestra precios, carro y pago en línea, además del cotizador</label></td></tr>
+				</table>
 
 				<h2>Cotizador</h2>
 				<table class="form-table">
@@ -127,6 +140,7 @@ class TQ_Settings {
 		}
 		$in = wp_unslash( $_POST );
 		$s  = self::get();
+		$s['store_mode']      = ( $in['store_mode'] ?? '' ) === 'tienda' ? 'tienda' : 'cotizador';
 		$s['quote_emails']    = sanitize_text_field( $in['quote_emails'] ?? '' );
 		$s['button_text']     = sanitize_text_field( $in['button_text'] ?? 'Agregar al cotizador' );
 		$s['show_prices']     = empty( $in['show_prices'] ) ? 0 : 1;

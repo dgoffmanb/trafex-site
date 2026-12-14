@@ -301,3 +301,5 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .pdp form.cart .tq-add{flex-basis:0;background:#fff!important;color:var(--navy)!important;border:2px solid var(--navy)!important}
 .pdp form.cart .tq-add:hover{background:var(--navy)!important;color:#fff!important}
 @media (max-width:560px){.pdp form.cart{flex-wrap:wrap}.pdp form.cart .quantity{flex-basis:100%}.pdp form.cart .quantity input.qty{width:100%}}
+/* el ícono del cotizador siempre visible en el celular */
+@media (max-width:520px){.tools .tool:first-child{display:flex}.tools .tool-help{display:none}}

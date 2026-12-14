@@ -256,7 +256,7 @@ class TQ_Quote {
 			$h .= '<div class="tq-line" data-id="' . (int) $pid . '">'
 				. '<a href="' . esc_url( get_permalink( $pid ) ) . '">' . $p->get_image( 'woocommerce_thumbnail' ) . '</a>'
 				. '<div class="tq-nm"><a href="' . esc_url( get_permalink( $pid ) ) . '">' . esc_html( $p->get_name() ) . '</a>'
-				. ( $p->get_price() && TQ_Settings::get( 'show_prices' ) ? '<div class="tq-u">' . wc_price( wc_get_price_excluding_tax( $p ) ) . ' + IVA c/u</div>' : '' ) . '</div>'
+				. ( $p->get_price() && TQ_Settings::get( 'show_prices' ) && ! TQ_Settings::quote_only() ? '<div class="tq-u">' . wc_price( wc_get_price_excluding_tax( $p ) ) . ' + IVA c/u</div>' : '' ) . '</div>'
 				. '<div class="tq-qty"><button type="button" data-step="-1" aria-label="Menos">−</button><input type="number" min="1" max="9999" value="' . (int) $qty . '" aria-label="Cantidad"><button type="button" data-step="1" aria-label="Más">+</button></div>'
 				. '<button type="button" class="tq-rm" aria-label="Quitar">×</button></div>';
 		}
@@ -292,12 +292,13 @@ class TQ_Quote {
 		if ( ! $ok ) { wp_safe_redirect( add_query_arg( 'tq_error', 1, $page ) ); exit; }
 
 		$num = 'COT-' . wp_date( 'ymd' ) . '-' . strtoupper( wp_generate_password( 4, false ) );
-		$rows = array(); $txt = array();
+		$rows = array(); $txt = array(); $ctx = array();
 		foreach ( $items as $pid => $qty ) {
 			$p = wc_get_product( $pid );
 			$price = $p->get_price() ? wp_strip_all_tags( wc_price( wc_get_price_excluding_tax( $p ) ) ) . ' + IVA c/u' : 'sin precio publicado';
 			$rows[] = array( 'id' => $pid, 'name' => $p->get_name(), 'sku' => $p->get_sku(), 'qty' => $qty, 'price' => $price );
 			$txt[]  = $qty . ' × ' . $p->get_name() . ( $p->get_sku() ? ' (SKU ' . $p->get_sku() . ')' : '' ) . ' — ' . $price;
+			$ctx[]  = $qty . ' × ' . $p->get_name() . ( $p->get_sku() ? ' (SKU ' . $p->get_sku() . ')' : '' ) . ( TQ_Settings::quote_only() ? '' : ' — ' . $price );
 		}
 		$region = self::regions()[ $d['region'] ];
 		$post_id = wp_insert_post( array(
@@ -315,7 +316,7 @@ class TQ_Quote {
 		$to = array_filter( array_map( 'trim', explode( ',', (string) TQ_Settings::get( 'quote_emails' ) ) ) );
 		wp_mail( $to ?: get_option( 'admin_email' ), "Cotización $num — {$d['nombre']} {$d['apellidos']}", $body, array( 'Reply-To: ' . $d['nombre'] . ' <' . $d['email'] . '>' ) );
 		wp_mail( $d['email'], 'Recibimos tu solicitud de cotización ' . $num,
-			"Hola {$d['nombre']},\n\nRecibimos tu solicitud $num. Te enviaremos la cotización a la brevedad (horario hábil).\n\nProductos:\n" . implode( "\n", $txt ) . "\n\n" . get_bloginfo( 'name' ) );
+			"Hola {$d['nombre']},\n\nRecibimos tu solicitud $num. Te enviaremos la cotización a la brevedad (horario hábil).\n\nProductos:\n" . implode( "\n", $ctx ) . "\n\n" . get_bloginfo( 'name' ) );
 		self::save( array() );
 		wp_safe_redirect( add_query_arg( 'enviada', rawurlencode( $num ), $page ) );
 		exit;

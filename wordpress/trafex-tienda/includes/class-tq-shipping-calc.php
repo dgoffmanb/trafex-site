@@ -86,6 +86,7 @@ class TQ_Shipping_Calc {
 	/* ---------------------------------------------------------------- ficha de producto */
 
 	public static function product_calculator() {
+		if ( TQ_Settings::quote_only() ) return;
 		global $product;
 		if ( ! $product || ! $product->needs_shipping() ) {
 			return;

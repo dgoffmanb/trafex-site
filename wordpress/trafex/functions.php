@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFX_VER', '1.2.9' );
+define( 'TFX_VER', '1.3.0' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -43,8 +43,8 @@ function tfx_opt( $k ) {
 		'tfx_email'       => 'ventas@trafex.cl',
 		'tfx_address'     => '[DIRECCIÓN]',
 		'tfx_hero_title'  => 'Señaliza tu obra, calle o estacionamiento <span>sin complicarte</span>',
-		'tfx_hero_text'   => 'Tachas, conos, barreras y señales listas para despacho. Cómpralas en minutos o pídenos una cotización y te asesoramos gratis.',
-		'tfx_footer_text' => 'Te ayudamos a señalizar tu obra, calle o estacionamiento. Compra o cotiza en línea y te lo llevamos a todo Chile.',
+		'tfx_hero_text'   => 'Tachas, conos, barreras y señales con despacho a todo Chile. Arma tu cotización en minutos y te respondemos por correo.',
+		'tfx_footer_text' => 'Te ayudamos a señalizar tu obra, calle o estacionamiento. Cotiza en línea y te lo llevamos a todo Chile.',
 	);
 	return get_theme_mod( $k, $d[ $k ] ?? '' );
 }
@@ -160,4 +160,9 @@ function tfx_prod_img( $slug ) {
 	if ( ! $p ) return '';
 	$id = get_post_thumbnail_id( $p->ID );
 	return $id ? wp_get_attachment_image_url( $id, 'woocommerce_single' ) : '';
+}
+
+/* Modo solo cotizador (WooCommerce → Cotizador y despacho → Modo de la tienda) */
+function tfx_quote_only() {
+	return class_exists( 'TQ_Settings' ) && TQ_Settings::quote_only();
 }
