@@ -28,9 +28,9 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 </nav>
 
 <div class="wrap"><section class="trust" aria-label="Por qué Trafex">
-	<div><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?><span><b>Cotización formal</b>Te llega por correo</span></div>
+	<div><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?><span><b>Cotiza online</b>Te contactamos en minutos</span></div>
 	<div><?php echo tfx_icon( 'tag' ); // phpcs:ignore ?><span><b>Precio empresa</b>Para obras e instituciones</span></div>
-	<p class="trust-mid">La tienda experta de seguridad vial<br>para obras, calles y estacionamientos</p>
+	<p class="trust-mid">La tienda experta<br>de seguridad vial</p>
 	<div><?php echo tfx_icon( 'chat' ); // phpcs:ignore ?><span><b>Asesoría sin costo</b>Te ayudamos a elegir</span></div>
 	<div><?php echo tfx_icon( 'truck' ); // phpcs:ignore ?><span><b>Despacho a todo Chile</b><?php echo tfx_quote_only() ? 'Incluido en tu cotización' : 'Calcúlalo en cada producto'; ?></span></div>
 </section></div>
