@@ -12,7 +12,7 @@
 		<span><?php echo tfx_icon( 'truck' ); // phpcs:ignore ?><?php echo esc_html( tfx_opt( 'tfx_topbar' ) ); ?></span>
 	</div>
 	<nav class="tb-r" aria-label="Enlaces rápidos">
-		<a href="tel:<?php echo esc_attr( tfx_opt( 'tfx_phone_link' ) ); ?>"><?php echo tfx_icon( 'phone' ); // phpcs:ignore ?>Televentas <?php echo esc_html( tfx_opt( 'tfx_phone' ) ); ?></a>
+		<a href="tel:<?php echo esc_attr( tfx_opt( 'tfx_phone_link' ) ); ?>"><?php echo tfx_icon( 'phone' ); // phpcs:ignore ?>Mesa Central <?php echo esc_html( tfx_opt( 'tfx_phone' ) ); ?></a>
 		<a href="<?php echo esc_url( home_url( '/distribuidores/' ) ); ?>"><?php echo tfx_icon( 'store' ); // phpcs:ignore ?>Sé distribuidor</a>
 		<a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>"><?php echo tfx_icon( 'chat' ); // phpcs:ignore ?>Contacto</a>
 	</nav>
