@@ -356,3 +356,7 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
   100%{transform:translateX(22px);opacity:0}
 }
 @media (prefers-reduced-motion:reduce){.tb-l span:first-child svg{animation:none}}
+/* hover de "Agregar al cotizador": pasa de negro a amarillo */
+.card .tq-main,.pdp .tq-add,.plus .tq-add{transition:background .15s,color .15s,border-color .15s}
+.card .tq-main:hover,.pdp .tq-add:hover,.pdp form.cart .tq-add:hover,.plus .tq-add:hover{background:#F6C644!important;color:#16181C!important;border-color:#F6C644!important}
+.card .tq-main:hover svg,.pdp .tq-add:hover svg{color:#16181C}
