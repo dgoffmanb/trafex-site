@@ -284,3 +284,11 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .card .tq-sec svg{width:18px;height:18px}
 @media (max-width:860px){.card .tq-sec{font-size:14.5px;height:38px}.card .tq-sec svg{display:none}}
 #mas-vendidos{padding-bottom:48px}
+/* botones lado a lado, como Offispace */
+.card .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card .acts .tq-main{grid-column:1/-1}
+.card .acts .btn,.card .acts .tq-sec{font-size:15px;padding:0 6px;gap:6px;white-space:nowrap}
+.card .acts svg{display:none}
+.card .acts .sm{display:none}
+@media (max-width:1180px){.card .acts .lg{display:none}.card .acts .sm{display:inline}.card .acts svg{display:block;width:17px;height:17px}}
+@media (max-width:860px){.card .acts svg{display:none!important}}
