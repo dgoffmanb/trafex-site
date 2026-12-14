@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFX_VER', '1.2.1' );
+define( 'TFX_VER', '1.2.2' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );

@@ -28,7 +28,7 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 </nav>
 
 <div class="wrap"><section class="trust" aria-label="Por qué Trafex">
-	<div><?php echo tfx_icon( 'shield' ); // phpcs:ignore ?><span><b>Respaldo de EGSA</b>En seguridad vial desde 2000</span></div>
+	<div><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?><span><b>Cotización formal</b>Te llega por correo</span></div>
 	<div><?php echo tfx_icon( 'tag' ); // phpcs:ignore ?><span><b>Precio empresa</b>Para obras e instituciones</span></div>
 	<p class="trust-mid">La tienda de seguridad vial<br>para obras, calles y estacionamientos</p>
 	<div><?php echo tfx_icon( 'chat' ); // phpcs:ignore ?><span><b>Asesoría sin costo</b>Te ayudamos a elegir</span></div>
