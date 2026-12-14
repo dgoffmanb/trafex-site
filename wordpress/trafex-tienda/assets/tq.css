@@ -47,3 +47,4 @@
 
 .tq-mline .tq-rm{padding:0;line-height:1}
 .tq-empty p{margin:0 0 14px}
+[data-tq-continue][hidden]{display:none!important}

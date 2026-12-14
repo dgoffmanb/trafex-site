@@ -171,7 +171,7 @@ class TQ_Quote {
 			<div data-tq-modal-lines></div>
 			<div class="tq-acts">
 				<button type="button" class="btn btn-out" data-tq-close>Seguir mirando</button>
-				<a class="btn btn-dark" href="<?php echo esc_url( get_permalink( (int) get_option( 'tq_page_id' ) ) ); ?>">Continuar con la cotización</a>
+				<a class="btn btn-dark" data-tq-continue href="<?php echo esc_url( get_permalink( (int) get_option( 'tq_page_id' ) ) ); ?>">Continuar con la cotización</a>
 			</div>
 		</div>
 		<?php

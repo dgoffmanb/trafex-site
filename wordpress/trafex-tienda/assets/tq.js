@@ -26,7 +26,7 @@
       return '<div class="tq-mline" data-id="' + l.id + '"><img src="' + esc(l.img) + '" alt=""><a href="' + esc(l.url) + '">' + esc(l.name) + '</a>' + qtyBox(l) + '<button type="button" class="tq-rm" aria-label="Quitar">×</button></div>';
     }).join('') : '<p class="tq-empty">' + EMPTY + '</p>';
   }
-  function apply(d) { setCount(d.count); renderModal(d); }
+  function apply(d) { setCount(d.count); renderModal(d); $$('[data-tq-continue]').forEach(function (b) { b.hidden = !d.count; }); }
 
   document.addEventListener('click', function (e) {
     var add = e.target.closest('.tq-add');
