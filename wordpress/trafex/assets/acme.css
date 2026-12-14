@@ -360,3 +360,7 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .card .tq-main,.pdp .tq-add,.plus .tq-add{transition:background .15s,color .15s,border-color .15s}
 .card .tq-main:hover,.pdp .tq-add:hover,.pdp form.cart .tq-add:hover,.plus .tq-add:hover{background:#F6C644!important;color:#16181C!important;border-color:#F6C644!important}
 .card .tq-main:hover svg,.pdp .tq-add:hover svg{color:#16181C}
+/* disponibilidad inmediata en la tarjeta */
+.badge-stock{position:absolute;left:10px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#EAF6EE;color:#1F7A3A;font-family:var(--sans);font-weight:700;font-size:12.5px;padding:4px 9px;border-radius:99px}
+.badge-stock i{width:7px;height:7px;border-radius:50%;background:#2FA24F;box-shadow:0 0 0 3px rgba(47,162,79,.18)}
+@media (max-width:860px){.badge-stock{font-size:10.5px;left:6px;bottom:4px;padding:3px 7px}}

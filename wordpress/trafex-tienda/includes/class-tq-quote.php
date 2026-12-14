@@ -217,8 +217,6 @@ class TQ_Quote {
 					self::field( 'rut', 'RUT', true, 'text', '', '12.345.678-9' );
 					self::field( 'empresa', 'Empresa', false, 'text', 'organization' );
 					?>
-					<div class="tq-f"><label for="tq-cuando">¿Para cuándo lo necesitas? <small>(opcional)</small></label>
-						<select id="tq-cuando" name="para_cuando"><option value="">Selecciona una opción</option><option>Entrega inmediata</option><option>3 a 7 días</option><option>Más de 1 semana</option><option>Más de 1 mes</option></select></div>
 					<div class="tq-f"><label for="tq-region">Región <em>*</em></label>
 						<select id="tq-region" name="region" required><option value="">Selecciona tu región</option>
 						<?php foreach ( self::regions() as $c => $n ) : ?><option value="<?php echo esc_attr( $c ); ?>"><?php echo esc_html( $n ); ?></option><?php endforeach; ?>
@@ -310,7 +308,7 @@ class TQ_Quote {
 
 		$body = "Nueva solicitud de cotización $num\n\n"
 			. "Nombre: {$d['nombre']} {$d['apellidos']}\nRUT: {$d['rut']}\nEmpresa: {$d['empresa']}\nRegión: $region\n"
-			. "Teléfono: {$d['telefono']}\nCorreo: {$d['email']}\nPara cuándo: {$d['para_cuando']}\n\nProductos:\n" . implode( "\n", $txt )
+			. "Teléfono: {$d['telefono']}\nCorreo: {$d['email']}\n\nProductos:\n" . implode( "\n", $txt )
 			. ( $d['comentarios'] ? "\n\nComentarios:\n{$d['comentarios']}" : '' )
 			. "\n\nVer en el panel: " . admin_url( 'post.php?post=' . $post_id . '&action=edit' );
 		$to = array_filter( array_map( 'trim', explode( ',', (string) TQ_Settings::get( 'quote_emails' ) ) ) );
