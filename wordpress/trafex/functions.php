@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFX_VER', '1.0.0' );
+define( 'TFX_VER', '1.1.0' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -17,6 +17,7 @@ add_action( 'after_setup_theme', function () {
 /* ---------------------------------------------------------------- assets */
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'trafex', get_stylesheet_uri(), array(), TFX_VER );
+	wp_enqueue_style( 'trafex-acme', get_template_directory_uri() . '/assets/acme.css', array( 'trafex' ), TFX_VER );
 	wp_enqueue_script( 'trafex', get_template_directory_uri() . '/assets/theme.js', array(), TFX_VER, true );
 	wp_dequeue_style( 'wc-blocks-style' );
 	if ( function_exists( 'is_woocommerce' ) && ! is_woocommerce() && ! is_cart() && ! is_checkout() && ! is_account_page() ) {
@@ -36,7 +37,7 @@ add_action( 'wp_head', function () {
 /* ---------------------------------------------------------------- textos editables (Apariencia → Personalizar → Trafex) */
 function tfx_opt( $k ) {
 	$d = array(
-		'tfx_topbar'      => '🚚 Despacho express a todo Chile',
+		'tfx_topbar'      => 'Despacho a todo Chile',
 		'tfx_phone'       => '[TELÉFONO]',
 		'tfx_phone_link'  => '+56900000000',
 		'tfx_email'       => 'ventas@trafex.cl',
@@ -73,6 +74,8 @@ function tfx_cat_img( $term, $size = 'woocommerce_thumbnail' ) {
 remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
 remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
 remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+// La tarjeta de producto dibuja sus propios botones (evita el "Agregar al carro" duplicado de WooCommerce).
+remove_action( 'woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart', 10 );
 add_filter( 'woocommerce_show_page_title', '__return_false' );
 remove_action( 'woocommerce_before_shop_loop', 'woocommerce_result_count', 20 );
 remove_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30 );
@@ -133,6 +136,15 @@ function tfx_icon( $name ) {
 		'phone'  => '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
 		'quote'  => '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
 		'cart'   => '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg>',
+		'truck'  => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h13v12H1zM14 8h4l4 4v4h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+		'tag'    => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+		'shield' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+		'chat'   => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+		'grid'   => '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+		'star'   => '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>',
+		'store'  => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9 4.5 3h15L21 9M3 9h18v12H3zM9 21v-6h6v6"/></svg>',
+		'arrow'  => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+		'trend'  => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg>',
 		'menu'   => '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
 	);
 	return $i[ $name ] ?? '';
@@ -140,4 +152,12 @@ function tfx_icon( $name ) {
 function tfx_quote_url() {
 	$id = (int) get_option( 'tq_page_id' );
 	return $id ? get_permalink( $id ) : home_url( '/cotizador/' );
+}
+
+/* imagen principal de un producto por slug (para los banners del inicio) */
+function tfx_prod_img( $slug ) {
+	$p = get_page_by_path( $slug, OBJECT, 'product' );
+	if ( ! $p ) return '';
+	$id = get_post_thumbnail_id( $p->ID );
+	return $id ? wp_get_attachment_image_url( $id, 'woocommerce_single' ) : '';
 }
