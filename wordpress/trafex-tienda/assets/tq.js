@@ -87,15 +87,17 @@
     var b = $('button[type=submit]', form); b.disabled = true; b.textContent = 'Enviando…';
   });
 
-  /* Calculador de despacho en la ficha */
-  $$('.tq-ship').forEach(function (box) {
-    var st = $('.tq-ship__state', box), city = $('.tq-ship__city', box), out = $('.tq-ship__result', box);
-    if (city) st.addEventListener('change', function () { city.hidden = st.value !== 'CL-RM'; });
-    $('.tq-ship__btn', box).addEventListener('click', function () {
-      if (!st.value) { out.innerHTML = '<span class="tq-red">Selecciona una región.</span>'; return; }
-      var q = $('form.cart input.qty'); out.textContent = 'Calculando…';
-      post('tq_ship_estimate', { product_id: box.getAttribute('data-product'), qty: q ? q.value : 1, state: st.value, city: city && !city.hidden ? city.value : '' })
-        .then(function (r) { out.innerHTML = r.data ? r.data.html : 'No pudimos calcular el despacho.'; });
-    });
+  /* Calculador de despacho en la ficha (delegado: sigue funcionando tras cambiar de color) */
+  document.addEventListener('change', function (e) {
+    var st = e.target.closest('.tq-ship__state'); if (!st) return;
+    var city = $('.tq-ship__city', st.closest('.tq-ship')); if (city) city.hidden = st.value !== 'CL-RM';
+  });
+  document.addEventListener('click', function (e) {
+    var bt = e.target.closest('.tq-ship__btn'); if (!bt) return;
+    var box = bt.closest('.tq-ship'), st = $('.tq-ship__state', box), city = $('.tq-ship__city', box), out = $('.tq-ship__result', box);
+    if (!st.value) { out.innerHTML = '<span class="tq-red">Selecciona una región.</span>'; return; }
+    var q = $('form.cart input.qty'); out.textContent = 'Calculando…';
+    post('tq_ship_estimate', { product_id: box.getAttribute('data-product'), qty: q ? q.value : 1, state: st.value, city: city && !city.hidden ? city.value : '' })
+      .then(function (r) { out.innerHTML = r.data ? r.data.html : 'No pudimos calcular el despacho.'; });
   });
 })();

@@ -292,3 +292,4 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .card .acts .sm{display:none}
 @media (max-width:1180px){.card .acts .lg{display:none}.card .acts .sm{display:inline}.card .acts svg{display:block;width:17px;height:17px}}
 @media (max-width:860px){.card .acts svg{display:none!important}}
+.pdp.swapping .ph img{opacity:.55;transition:opacity .15s}

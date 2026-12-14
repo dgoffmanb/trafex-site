@@ -18,21 +18,50 @@
   if (window.jQuery) {
     jQuery(document.body).on('added_to_cart', function () { openCart(); });
   }
-  // Ficha: al agregar al carro con AJAX desde la ficha (productos simples), sin recargar.
-  var form = $('.pdp form.cart');
-  if (form && window.wc_add_to_cart_params && !form.classList.contains('variations_form')) {
-    form.addEventListener('submit', function (e) {
-      var btn = form.querySelector('[name=add-to-cart]'); if (!btn) return;
-      e.preventDefault();
-      var fd = new FormData(form); fd.append('product_id', btn.value);
-      btn.disabled = true;
-      fetch(wc_add_to_cart_params.wc_ajax_url.toString().replace('%%endpoint%%', 'add_to_cart'), { method: 'POST', body: new URLSearchParams({ product_id: btn.value, quantity: fd.get('quantity') || 1 }), credentials: 'same-origin' })
-        .then(function (r) { return r.json(); })
-        .then(function (r) {
-          btn.disabled = false;
-          if (r && r.fragments) { jQuery.each(r.fragments, function (k, v) { jQuery(k).replaceWith(v); }); jQuery(document.body).trigger('wc_fragments_refreshed'); openCart(); }
-          else if (r && r.error && r.product_url) { location = r.product_url; }
-        }).catch(function () { btn.disabled = false; form.submit(); });
-    });
+  // Ficha: al agregar al carro con AJAX (productos simples), sin recargar. Delegado: sigue funcionando tras cambiar de color.
+  document.addEventListener('submit', function (e) {
+    var form = e.target.closest('.pdp form.cart');
+    if (!form || !window.wc_add_to_cart_params || form.classList.contains('variations_form')) return;
+    var btn = form.querySelector('[name=add-to-cart]'); if (!btn) return;
+    e.preventDefault();
+    var qty = (form.querySelector('input.qty') || {}).value || 1;
+    btn.disabled = true;
+    fetch(wc_add_to_cart_params.wc_ajax_url.toString().replace('%%endpoint%%', 'add_to_cart'), { method: 'POST', body: new URLSearchParams({ product_id: btn.value, quantity: qty }), credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        btn.disabled = false;
+        if (r && r.fragments) { jQuery.each(r.fragments, function (k, v) { jQuery(k).replaceWith(v); }); jQuery(document.body).trigger('wc_fragments_refreshed'); openCart(); }
+        else if (r && r.error && r.product_url) { location = r.product_url; }
+      }).catch(function () { btn.disabled = false; form.submit(); });
+  });
+
+  // Ficha: cambiar de color sin recargar la página (se reemplaza solo la ficha y la dirección).
+  var cache = {};
+  function getPage(url) { return cache[url] || (cache[url] = fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); })); }
+  function swap(url, push) {
+    var cur = $('.pdp'); if (!cur) { location = url; return; }
+    cur.classList.add('swapping');
+    getPage(url).then(function (html) {
+      var d = new DOMParser().parseFromString(html, 'text/html'), nu = d.querySelector('.pdp');
+      if (!nu) throw 0;
+      var img = new Image(), src = (nu.querySelector('.ph img') || {}).src;
+      var done = function () {
+        cur.replaceWith(nu);
+        var bc = $('.woocommerce-breadcrumb'), nbc = d.querySelector('.woocommerce-breadcrumb'); if (bc && nbc) bc.replaceWith(nbc);
+        document.title = d.title;
+        if (push) history.pushState({ tfx: 1 }, '', url);
+        document.dispatchEvent(new CustomEvent('tfx:pdp-swapped'));
+      };
+      if (src) { img.onload = img.onerror = done; img.src = src; } else done();
+    }).catch(function () { location = url; });
   }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('.pdp .chip');
+    if (!c || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (c.getAttribute('aria-current') === 'true') return;
+    swap(c.href, true);
+  });
+  document.addEventListener('mouseover', function (e) { var c = e.target.closest && e.target.closest('.pdp .chip'); if (c) getPage(c.href); });
+  if ($('.pdp .chip')) { history.replaceState({ tfx: 1 }, ''); window.addEventListener('popstate', function (e) { if (e.state && e.state.tfx) swap(location.href, false); }); }
 })();
