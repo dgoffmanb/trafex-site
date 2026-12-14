@@ -20,7 +20,7 @@ $buy = $product->is_purchasable() && $product->is_in_stock() && $product->is_typ
 		<div class="acts">
 			<?php if ( $buy ) : ?>
 				<a href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" data-quantity="1" data-product_id="<?php echo (int) $product->get_id(); ?>" class="btn btn-red add_to_cart_button ajax_add_to_cart" rel="nofollow"><?php echo tfx_icon( 'cart' ); // phpcs:ignore ?>Agregar al carro</a>
-				<button type="button" class="tq-add tq-link" data-product="<?php echo (int) $product->get_id(); ?>">+ Agregar al cotizador</button>
+				<button type="button" class="tq-add tq-sec" data-product="<?php echo (int) $product->get_id(); ?>"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?>Agregar al cotizador</button>
 			<?php else : ?>
 				<button type="button" class="tq-add tq-main" data-product="<?php echo (int) $product->get_id(); ?>"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?>Agregar al cotizador</button>
 			<?php endif; ?>
