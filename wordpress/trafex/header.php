@@ -29,7 +29,6 @@
 			<button aria-label="Buscar"><?php echo tfx_icon( 'search' ); // phpcs:ignore ?></button>
 		</form>
 		<div class="tools">
-			<a class="tool tool-help" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>"><span class="ic"><?php echo tfx_icon( 'phone' ); // phpcs:ignore ?></span><span class="lbl-t"><b>Hablemos</b><small>Te asesoramos</small></span></a>
 			<a class="tool" href="<?php echo esc_url( tfx_quote_url() ); ?>"><span class="ic"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?><span class="n" data-tq-count>0</span></span><span class="lbl-t"><b>Cotizador</b><small>Precio empresa</small></span></a>
 			<a class="tool" href="<?php echo esc_url( wc_get_cart_url() ); ?>" data-open-cart><span class="ic"><?php echo tfx_icon( 'cart' ); // phpcs:ignore ?><span class="n" data-count-cart><?php echo (int) ( WC()->cart ? WC()->cart->get_cart_contents_count() : 0 ); ?></span></span><span class="lbl-t"><b>Mi carro</b><small>Ver productos</small></span></a>
 		</div>
