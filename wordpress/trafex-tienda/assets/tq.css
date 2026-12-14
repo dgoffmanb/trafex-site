@@ -48,3 +48,9 @@
 .tq-mline .tq-rm{padding:0;line-height:1}
 .tq-empty p{margin:0 0 14px}
 [data-tq-continue][hidden]{display:none!important}
+.tq-avail{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:16px 0 4px;font-size:15px}
+.tq-stock{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#1F7A3A}
+.tq-stock i{width:10px;height:10px;border-radius:50%;background:#2FA24F;box-shadow:0 0 0 4px rgba(47,162,79,.15)}
+.tq-stock.no{color:#8A5A00}.tq-stock.no i{background:#E0A100;box-shadow:0 0 0 4px rgba(224,161,0,.18)}
+.tq-eta{display:inline-flex;align-items:center;gap:8px;color:#3C4048}
+.tq-eta svg{color:#6E7178;flex:none}

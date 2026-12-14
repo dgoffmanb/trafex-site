@@ -26,6 +26,7 @@ $gallery = array_filter( array_merge( array( $product->get_image_id() ), $produc
 	<div>
 		<h1><?php the_title(); ?></h1>
 		<?php if ( $product->get_sku() ) : ?><p class="sku">SKU: <?php echo esc_html( $product->get_sku() ); ?></p><?php endif; ?>
+		<?php if ( class_exists( 'TQ_Delivery' ) ) echo TQ_Delivery::html( $product ); // phpcs:ignore ?>
 		<div class="lead woocommerce-product-details__short-description"><?php echo apply_filters( 'woocommerce_short_description', $product->get_short_description() ); // phpcs:ignore ?></div>
 		<?php if ( ! tfx_quote_only() ) : ?><div class="pbox"><?php echo $product->get_price_html(); // phpcs:ignore ?></div><?php endif; ?>
 		<?php

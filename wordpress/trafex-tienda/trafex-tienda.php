@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Trafex Tienda
  * Description: Cotizador separado del carro, despacho como % del precio por región/comuna y precios + IVA para la tienda Trafex.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Trafex
  * Text Domain: trafex-tienda
  * Requires Plugins: woocommerce
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TQ_VERSION', '1.1.0' );
+define( 'TQ_VERSION', '1.1.1' );
 define( 'TQ_FILE', __FILE__ );
 define( 'TQ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TQ_URL', plugin_dir_url( __FILE__ ) );
@@ -23,6 +23,7 @@ require_once TQ_DIR . 'includes/class-tq-admin.php';
 require_once TQ_DIR . 'includes/class-tq-prices.php';
 require_once TQ_DIR . 'includes/class-tq-checkout.php';
 require_once TQ_DIR . 'includes/class-tq-setup.php';
+require_once TQ_DIR . 'includes/class-tq-delivery.php';
 
 add_action( 'before_woocommerce_init', function () {
 	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
@@ -42,6 +43,7 @@ add_action( 'plugins_loaded', function () {
 	TQ_Prices::init();
 	TQ_Checkout::init();
 	TQ_Setup::init();
+	TQ_Delivery::init();
 } );
 
 register_activation_hook( __FILE__, function () {

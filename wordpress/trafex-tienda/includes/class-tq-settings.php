@@ -46,6 +46,7 @@ class TQ_Settings {
 			'ship_min'        => 3990,
 			'ship_free_over'  => 0,
 			'ship_label'      => 'Despacho a domicilio',
+			'delivery_text'   => '1 a 2 días hábiles en Santiago, 2 a 8 en regiones',
 			'ship_regions'    => $r,
 			'ship_comunas'    => '',
 		);
@@ -89,6 +90,9 @@ class TQ_Settings {
 					<tr><th>Correos que reciben las cotizaciones</th>
 						<td><input type="text" class="regular-text" name="quote_emails" value="<?php echo esc_attr( $s['quote_emails'] ); ?>">
 						<p class="description">Separados por coma.</p></td></tr>
+					<tr><th>Tiempo de entrega (ficha de producto)</th>
+						<td><input type="text" class="regular-text" name="delivery_text" value="<?php echo esc_attr( $s['delivery_text'] ); ?>">
+						<p class="description">Se muestra como "Entrega: …" en cada producto. Cada producto puede tener su propio texto en Productos → editar → pestaña General.</p></td></tr>
 					<tr><th>Texto del botón</th>
 						<td><input type="text" class="regular-text" name="button_text" value="<?php echo esc_attr( $s['button_text'] ); ?>"></td></tr>
 					<tr><th>Mostrar precios de referencia en el cotizador</th>
@@ -142,6 +146,7 @@ class TQ_Settings {
 		$s  = self::get();
 		$s['store_mode']      = ( $in['store_mode'] ?? '' ) === 'tienda' ? 'tienda' : 'cotizador';
 		$s['quote_emails']    = sanitize_text_field( $in['quote_emails'] ?? '' );
+		$s['delivery_text']   = sanitize_text_field( $in['delivery_text'] ?? '' );
 		$s['button_text']     = sanitize_text_field( $in['button_text'] ?? 'Agregar al cotizador' );
 		$s['show_prices']     = empty( $in['show_prices'] ) ? 0 : 1;
 		$s['floating_button'] = empty( $in['floating_button'] ) ? 0 : 1;
