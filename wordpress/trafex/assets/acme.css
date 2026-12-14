@@ -303,3 +303,22 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 @media (max-width:560px){.pdp form.cart{flex-wrap:wrap}.pdp form.cart .quantity{flex-basis:100%}.pdp form.cart .quantity input.qty{width:100%}}
 /* el ícono del cotizador siempre visible en el celular */
 @media (max-width:520px){.tools .tool:first-child{display:flex}.tools .tool-help{display:none}}
+
+/* colores de marca Trafex: amarillo #F6C644 con negro */
+:root{--red:#F6C644;--red-h:#E8B52A;--navy:#16181C;--ink:#16181C}
+.topbar{background:#F6C644}.topbar,.tb-l span,.tb-r a{color:#16181C!important}
+.catnav .cn-all a{background:#F6C644!important;color:#16181C!important}
+.catnav a:hover,.catnav a[aria-current=page]{color:#16181C!important;background:#FFF3CC!important}
+.search button{color:#16181C!important}.search input:focus{border-color:#16181C}
+.tool .n{background:#F6C644!important;color:#16181C!important}
+.tool:hover b{color:#16181C}
+.hero2 h1 span{color:#F6C644!important}.hero2 .eyebrow{color:#F6C644}
+.btn-red,.btn.btn-red{background:#F6C644!important;color:#16181C!important}
+.pill-red{background:#F6C644!important;color:#16181C!important}
+.trust-mid{background:#F6C644;color:#16181C}.trust div svg{color:#F6C644}
+.sec-h h2 svg{color:#16181C}
+.tile:hover span{background:#F6C644;color:#16181C}
+.quick a:hover{background:#F6C644;color:#16181C}
+.foot{border-top-color:#F6C644}
+.card h3 a:hover{color:#16181C}
+.plus .t small{color:#9A6B00}
