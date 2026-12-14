@@ -23,7 +23,6 @@ $buy = $product->is_purchasable() && $product->is_in_stock() && $product->is_typ
 				<button type="button" class="tq-add tq-link" data-product="<?php echo (int) $product->get_id(); ?>">+ Agregar al cotizador</button>
 			<?php else : ?>
 				<button type="button" class="tq-add tq-main" data-product="<?php echo (int) $product->get_id(); ?>"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?>Agregar al cotizador</button>
-				<a class="tq-link" href="<?php echo esc_url( $url ); ?>">Ver producto</a>
 			<?php endif; ?>
 		</div>
 	</div>
