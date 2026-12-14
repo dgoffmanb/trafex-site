@@ -10,6 +10,7 @@
     Object.keys(data || {}).forEach(function (k) { fd.append(k, data[k]); });
     return fetch(TQ.ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); });
   }
+  var EMPTY = 'Tu cotizador está vacío. En cada producto encontrarás el botón “Agregar al cotizador”.';
   var modal = $('[data-tq-modal]'), scrim = $('[data-tq-scrim]'), last;
   function open() { last = document.activeElement; scrim.hidden = false; modal.hidden = false; requestAnimationFrame(function () { scrim.classList.add('on'); modal.classList.add('on'); }); var x = $('[data-tq-close]', modal); x && x.focus(); }
   function close() { scrim.classList.remove('on'); modal.classList.remove('on'); setTimeout(function () { scrim.hidden = true; modal.hidden = true; }, 200); last && last.focus && last.focus(); }
@@ -22,8 +23,8 @@
   function renderModal(d) {
     var box = $('[data-tq-modal-lines]'); if (!box) return;
     box.innerHTML = d.lines.length ? d.lines.map(function (l) {
-      return '<div class="tq-mline"><img src="' + esc(l.img) + '" alt=""><a href="' + esc(l.url) + '">' + esc(l.name) + '</a>' + qtyBox(l) + '</div>';
-    }).join('') : '<p class="tq-empty">Tu cotizador está vacío.</p>';
+      return '<div class="tq-mline" data-id="' + l.id + '"><img src="' + esc(l.img) + '" alt=""><a href="' + esc(l.url) + '">' + esc(l.name) + '</a>' + qtyBox(l) + '<button type="button" class="tq-rm" aria-label="Quitar">×</button></div>';
+    }).join('') : '<p class="tq-empty">' + EMPTY + '</p>';
   }
   function apply(d) { setCount(d.count); renderModal(d); }
 
@@ -54,7 +55,10 @@
   function update(id, qty, line) {
     post('tq_quote_update', { product_id: id, qty: qty }).then(function (r) {
       if (!r.success) return; apply(r.data);
-      if (line) { line.remove(); if (!r.data.count) location.reload(); }
+      if (line) {
+        var onPage = $('.tq-lines');
+        if (onPage) { var pl = $('.tq-line[data-id="' + id + '"]'); if (pl) pl.remove(); if (!r.data.count) location.reload(); }
+      }
     });
   }
   post('tq_quote_get', {}).then(function (r) { if (r.success) apply(r.data); });

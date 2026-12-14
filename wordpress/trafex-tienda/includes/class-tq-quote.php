@@ -248,7 +248,7 @@ class TQ_Quote {
 
 	public static function lines_html( $items ) {
 		if ( ! $items ) {
-			return '<div class="tq-empty"><p>Tu cotizador está vacío. Agrega productos desde la tienda.</p><a class="btn btn-red" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">Ver productos</a></div>';
+			return '<div class="tq-empty"><p>Tu cotizador está vacío. En cada producto encontrarás el botón “Agregar al cotizador”.</p><a class="btn btn-red" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">Ver productos</a></div>';
 		}
 		$h = '<div class="tq-lines">';
 		foreach ( $items as $pid => $qty ) {
