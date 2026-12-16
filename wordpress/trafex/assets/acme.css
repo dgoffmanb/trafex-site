@@ -403,6 +403,6 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 @media (max-width:860px){.hdr-phone{display:none!important}}
 /* el teléfono va en el encabezado; en la barra amarilla solo cuando el encabezado lo oculta */
 @media (min-width:1101px){.topbar .tb-phone{display:none!important}}
-/* número de teléfono en Fira Sans Condensed: combina mejor con "Mi cotización" */
-@font-face{font-family:'Fira Sans Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/fira-sans-condensed-latin-700-normal.woff2) format('woff2')}
-@media (min-width:861px){.hdr-main .hdr-phone b{font-family:'Fira Sans Condensed',var(--cond);font-weight:700;font-size:18px;letter-spacing:0}}
+/* número de teléfono en Barlow: combina mejor con "Mi cotización" */
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}
+@media (min-width:861px){.hdr-main .hdr-phone b{font-family:'Barlow',var(--cond);font-weight:700;font-size:17px;letter-spacing:0}}
