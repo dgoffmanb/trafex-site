@@ -30,7 +30,7 @@
 			<button aria-label="Buscar"><?php echo tfx_icon( 'search' ); // phpcs:ignore ?></button>
 		</form>
 		<div class="tools">
-			<a class="tool hdr-phone" href="tel:+56227385360"><span class="ic"><?php echo tfx_icon( 'phone' ); // phpcs:ignore ?></span><span class="lbl-t"><b>+56 2 2738 5360</b><small>Mesa Central</small></span></a>
+			<a class="tool hdr-phone" href="tel:+56227385360"><span class="ic"><?php echo tfx_icon( 'phone' ); // phpcs:ignore ?></span><span class="lbl-t"><b>Mesa Central</b><small>+56 2 2738 5360</small></span></a>
 			<a class="tool" href="<?php echo esc_url( tfx_quote_url() ); ?>"><span class="ic"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?><span class="n" data-tq-count>0</span></span><span class="lbl-t"><b>Mi cotización</b><small>Ver productos</small></span></a>
 			<?php if ( ! tfx_quote_only() ) : ?>
 			<a class="tool" href="<?php echo esc_url( wc_get_cart_url() ); ?>" data-open-cart><span class="ic"><?php echo tfx_icon( 'cart' ); // phpcs:ignore ?><span class="n" data-count-cart><?php echo (int) ( WC()->cart ? WC()->cart->get_cart_contents_count() : 0 ); ?></span></span><span class="lbl-t"><b>Mi carro</b><small>Ver productos</small></span></a>
