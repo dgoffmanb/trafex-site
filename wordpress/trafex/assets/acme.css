@@ -379,3 +379,10 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .topbar .tb-l span span{display:inline;gap:0}
 .topbar .tb-l span .tb-x{display:none}
 @media (max-width:520px){.topbar .tb-l span .tb-x{display:inline}}
+/* buscador más compacto y link EGSA alineado con la barra superior */
+@media (min-width:861px){
+  .hdr-main .search{max-width:560px;margin:0 auto}
+  .hdr-main .search input{height:40px;font-size:14.5px}
+  .hdr-main .search button{width:46px}
+  .catnav .cn-egsa a{padding-right:0}
+}
