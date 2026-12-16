@@ -382,10 +382,10 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 /* encabezado armonizado: buscador a la izquierda; teléfono y cotización con el mismo formato */
 @media (min-width:861px){
   .hdr .hdr-main{height:84px;gap:36px}
-  .hdr-main .search{flex:1 1 auto;max-width:640px;margin:0}
-  .hdr-main .search input{height:46px;font-size:15px;border-radius:999px 0 0 999px;padding:0 20px;border-color:#D5D7DB;background:#F7F7F8}
+  .hdr-main .search{flex:1 1 auto;max-width:520px;margin:0}
+  .hdr-main .search input{height:42px;font-size:14.5px;border-radius:999px 0 0 999px;padding:0 20px;border-color:#D5D7DB;background:#F7F7F8}
   .hdr-main .search input:focus{background:#fff;border-color:#16181C}
-  .hdr-main .search button{width:52px;border-radius:0 999px 999px 0;border-color:#D5D7DB;background:#F7F7F8;color:#16181C}
+  .hdr-main .search button{width:48px;border-radius:0 999px 999px 0;border-color:#D5D7DB;background:#F7F7F8;color:#16181C}
   .hdr-main .search input:focus + input + button{border-color:#16181C;background:#fff}
   .hdr-main .tools{margin-left:auto;display:flex;align-items:center;gap:0}
   .hdr-main .tools .tool{gap:12px;padding:0 0 0 24px;margin-left:24px;border-left:1px solid #E6E7EA}
