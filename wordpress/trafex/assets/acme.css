@@ -383,7 +383,7 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 @media (min-width:861px){
   .hdr .hdr-main{height:84px;gap:36px}
   .hdr-main .search{flex:0 1 550px;max-width:550px;margin:0}
-  .hdr-main .search input{height:46px;font-size:15px;border-radius:999px 0 0 999px;padding:0 20px;border-color:#D5D7DB;background:#F7F7F8}
+  .hdr-main .search input{height:44.5px;font-size:15px;border-radius:999px 0 0 999px;padding:0 20px;border-color:#D5D7DB;background:#F7F7F8}
   .hdr-main .search input:focus{background:#fff;border-color:#16181C}
   .hdr-main .search button{width:52px;border-radius:0 999px 999px 0;border-color:#D5D7DB;background:#F7F7F8;color:#16181C}
   .hdr-main .search input:focus + input + button{border-color:#16181C;background:#fff}
