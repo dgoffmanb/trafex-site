@@ -16,7 +16,6 @@ $buy = $product->is_purchasable() && $product->is_in_stock() && $product->is_typ
 	</a>
 	<div class="body">
 		<h3><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
-		<?php if ( $product->is_in_stock() ) : ?><span class="badge-stock"><i></i>Disponibilidad inmediata</span><?php endif; ?>
 		<?php if ( ! tfx_quote_only() ) : ?><div class="price-wrap"><?php echo $product->get_price_html(); // phpcs:ignore ?></div><?php endif; ?>
 		<div class="acts">
 			<?php if ( $buy ) : ?>
