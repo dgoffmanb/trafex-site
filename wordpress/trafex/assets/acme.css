@@ -406,8 +406,8 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 /* número de teléfono en Barlow: combina mejor con "Mi cotización" */
 @font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}
 @media (min-width:861px){.hdr-main .hdr-phone b{font-family:'Barlow',var(--cond);font-weight:700;font-size:17px;letter-spacing:0}}
-/* márgenes laterales 25% más chicos en todas las páginas (mismo cálculo para cualquier ancho de pantalla) */
-:root{--wrap:calc(25vw + 972px)}
+/* margen lateral fijo de 45 px por lado en computador (20 px de padding + 25 px) */
+@media (min-width:1081px){:root{--wrap:calc(100% - 50px)}}
 /* logo 15% más chico */
 .logo img{height:28.9px}
 @media (max-width:1080px){.logo img{height:22.1px}}
