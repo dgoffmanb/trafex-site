@@ -379,17 +379,25 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .topbar .tb-l span span{display:inline;gap:0}
 .topbar .tb-l span .tb-x{display:none}
 @media (max-width:520px){.topbar .tb-l span .tb-x{display:inline}}
-/* buscador compacto a la izquierda; Mesa Central junto a Mi cotización */
+/* encabezado armonizado: buscador a la izquierda; teléfono y cotización con el mismo formato */
 @media (min-width:861px){
-  .hdr-main .search{flex:0 1 440px;max-width:440px;margin:0}
-  .hdr-main .search input{height:40px;font-size:14.5px}
-  .hdr-main .search button{width:46px}
-  .hdr-main .tools{margin-left:auto;display:flex;align-items:center;gap:26px}
-  .hdr-phone{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;line-height:1.1;padding-right:26px;border-right:1px solid var(--line)}
-  .hdr-phone small{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-  .hdr-phone b{display:inline-flex;align-items:center;gap:7px;font-family:var(--cond);font-weight:800;font-size:22px;color:var(--ink);margin-top:3px}
-  .hdr-phone:hover b{color:#000;text-decoration:underline;text-decoration-color:#F6C644;text-underline-offset:3px}
+  .hdr .hdr-main{height:84px;gap:36px}
+  .hdr-main .search{flex:0 1 500px;max-width:500px;margin:0}
+  .hdr-main .search input{height:46px;font-size:15px;border-radius:999px 0 0 999px;padding:0 20px;border-color:#D5D7DB;background:#F7F7F8}
+  .hdr-main .search input:focus{background:#fff;border-color:#16181C}
+  .hdr-main .search button{width:52px;border-radius:0 999px 999px 0;border-color:#D5D7DB;background:#F7F7F8;color:#16181C}
+  .hdr-main .search input:focus + input + button{border-color:#16181C;background:#fff}
+  .hdr-main .tools{margin-left:auto;display:flex;align-items:center;gap:0}
+  .hdr-main .tools .tool{gap:12px;padding:0 0 0 24px;margin-left:24px;border-left:1px solid #E6E7EA}
+  .hdr-main .tools .tool:first-child{padding-left:0;margin-left:0;border-left:0}
+  .hdr-main .tool .ic{width:46px;height:46px;border-radius:50%;background:#FDF3D3;display:grid;place-items:center;flex:none}
+  .hdr-main .tool .ic svg{width:22px;height:22px}
+  .hdr-main .tool b{font-family:var(--cond);font-size:19px;font-weight:700;line-height:1.05;color:#16181C;white-space:nowrap}
+  .hdr-main .tool small{font-size:12.5px;color:var(--mute);margin-top:3px;white-space:nowrap}
+  .hdr-main .tool .n{top:-3px;right:-5px}
+  .hdr-main .tool:hover .ic{background:#F6C644}
+  .hdr-main .tool:hover b{color:#16181C}
   .catnav .cn-egsa a{padding-right:0}
 }
-@media (max-width:1100px){.hdr-phone{display:none!important}}
-@media (max-width:860px){.hdr-phone{display:none}}
+@media (max-width:1100px){.hdr-main .tools .hdr-phone{display:none!important}.hdr-main .tools .tool{margin-left:0;padding-left:0;border-left:0}}
+@media (max-width:860px){.hdr-phone{display:none!important}}
