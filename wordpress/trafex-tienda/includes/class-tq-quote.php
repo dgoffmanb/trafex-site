@@ -24,6 +24,8 @@ class TQ_Quote {
 			add_action( 'wp_ajax_' . $a, array( __CLASS__, str_replace( 'tq_quote_', 'ajax_', $a ) ) );
 			add_action( 'wp_ajax_nopriv_' . $a, array( __CLASS__, str_replace( 'tq_quote_', 'ajax_', $a ) ) );
 		}
+		add_action( 'wp_ajax_tq_nonces', array( __CLASS__, 'ajax_nonces' ) );
+		add_action( 'wp_ajax_nopriv_tq_nonces', array( __CLASS__, 'ajax_nonces' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'handle_submit' ) );
 		add_action( 'wp_footer', array( __CLASS__, 'modal' ) );
 	}
@@ -126,6 +128,17 @@ class TQ_Quote {
 		if ( $qty > 0 ) { $items[ $pid ] = $qty; } else { unset( $items[ $pid ] ); }
 		self::save( $items );
 		wp_send_json_success( self::payload() );
+	}
+
+	/* Nonces frescos: la página puede venir de la caché de Kinsta con nonces de otra sesión. */
+	public static function ajax_nonces() {
+		nocache_headers();
+		self::session();
+		wp_send_json_success( array(
+			'nonce'  => wp_create_nonce( 'tq_nonce' ),
+			'submit' => wp_create_nonce( 'tq_submit' ),
+			'form'   => wp_create_nonce( 'tq_form' ),
+		) );
 	}
 
 	public static function ajax_get() {

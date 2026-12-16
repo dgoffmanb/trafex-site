@@ -5,10 +5,27 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function post(action, data) {
+  function raw(action, data) {
     var fd = new FormData(); fd.append('action', action); fd.append('nonce', TQ.nonce);
     Object.keys(data || {}).forEach(function (k) { fd.append(k, data[k]); });
-    return fetch(TQ.ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); });
+    return fetch(TQ.ajax, { method: 'POST', body: fd, credentials: 'same-origin', cache: 'no-store' });
+  }
+  /* la página puede venir de caché: pedimos nonces frescos para esta sesión */
+  function refresh() {
+    return raw('tq_nonces').then(function (r) { return r.json(); }).then(function (r) {
+      if (r && r.success) {
+        TQ.nonce = r.data.nonce;
+        $$('input[name="tq_nonce_f"]').forEach(function (i) { i.value = r.data.submit; });
+        $$('input[name="tq_form_nonce"]').forEach(function (i) { i.value = r.data.form; });
+      }
+    }).catch(function () {});
+  }
+  var ready = refresh();
+  function post(action, data) {
+    return ready.then(function () { return raw(action, data); }).then(function (r) {
+      if (r.status === 403) { return refresh().then(function () { return raw(action, data); }); }
+      return r;
+    }).then(function (r) { return r.json(); });
   }
   var EMPTY = 'Tu cotizador está vacío. En cada producto encontrarás el botón “Agregar al cotizador”.';
   var modal = $('[data-tq-modal]'), scrim = $('[data-tq-scrim]'), last;
