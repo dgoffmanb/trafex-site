@@ -30,6 +30,7 @@
 			<button aria-label="Buscar"><?php echo tfx_icon( 'search' ); // phpcs:ignore ?></button>
 		</form>
 		<div class="tools">
+			<a class="hdr-phone" href="tel:+56227385360"><small>Mesa Central</small><b><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F6C644" stroke-width="2.4" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+56 2 2738 5360</b></a>
 			<a class="tool" href="<?php echo esc_url( tfx_quote_url() ); ?>"><span class="ic"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?><span class="n" data-tq-count>0</span></span><span class="lbl-t"><b>Mi cotización</b><small>Ver productos</small></span></a>
 			<?php if ( ! tfx_quote_only() ) : ?>
 			<a class="tool" href="<?php echo esc_url( wc_get_cart_url() ); ?>" data-open-cart><span class="ic"><?php echo tfx_icon( 'cart' ); // phpcs:ignore ?><span class="n" data-count-cart><?php echo (int) ( WC()->cart ? WC()->cart->get_cart_contents_count() : 0 ); ?></span></span><span class="lbl-t"><b>Mi carro</b><small>Ver productos</small></span></a>
