@@ -11,12 +11,12 @@ $buy = $product->is_purchasable() && $product->is_in_stock() && $product->is_typ
 <article <?php wc_product_class( 'card', $product ); ?> data-name="<?php echo esc_attr( $product->get_name() ); ?>">
 	<a class="ph" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true">
 		<?php if ( ! tfx_quote_only() ) : ?><span class="badge">Precio empresas e instituciones</span><?php endif; ?>
-		<?php if ( $product->is_in_stock() ) : ?><span class="badge-stock"><i></i>Disponibilidad inmediata</span><?php endif; ?>
 		<?php if ( $product->is_featured() ) : ?><span class="badge badge-2"><?php echo tfx_icon( 'star' ); // phpcs:ignore ?>Más vendido</span><?php endif; ?>
 		<?php echo $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy' ) ); // phpcs:ignore ?>
 	</a>
 	<div class="body">
 		<h3><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
+		<?php if ( $product->is_in_stock() ) : ?><span class="badge-stock"><i></i>Disponibilidad inmediata</span><?php endif; ?>
 		<?php if ( ! tfx_quote_only() ) : ?><div class="price-wrap"><?php echo $product->get_price_html(); // phpcs:ignore ?></div><?php endif; ?>
 		<div class="acts">
 			<?php if ( $buy ) : ?>
