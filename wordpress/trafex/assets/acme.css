@@ -413,3 +413,5 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 @media (max-width:1080px){.logo img{height:22.1px}}
 /* con el contenedor más ancho, el buscador crece en proporción para que el encabezado siga balanceado */
 @media (min-width:861px){.hdr-main .search{flex:0 1 600px;max-width:600px}}
+/* el dibujo del logo está ~1 px más abajo dentro de su imagen: lo subimos para que su centro calce con el del buscador */
+@media (min-width:861px){.hdr-main .logo img{position:relative;top:-1px}}
