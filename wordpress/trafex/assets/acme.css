@@ -401,3 +401,5 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 }
 @media (max-width:1100px){.hdr-main .tools .hdr-phone{display:none!important}.hdr-main .tools .tool{margin-left:0;padding-left:0;border-left:0}}
 @media (max-width:860px){.hdr-phone{display:none!important}}
+/* el teléfono va en el encabezado; en la barra amarilla solo cuando el encabezado lo oculta */
+@media (min-width:1101px){.topbar .tb-phone{display:none!important}}

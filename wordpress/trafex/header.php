@@ -13,7 +13,7 @@
 		<span class="tb-eta"><?php echo tfx_icon( 'clock' ); // phpcs:ignore ?>Entrega en 1 a 2 días hábiles</span>
 	</div>
 	<nav class="tb-r" aria-label="Enlaces rápidos">
-		<a href="tel:<?php echo esc_attr( tfx_opt( 'tfx_phone_link' ) ); ?>"><?php echo tfx_icon( 'phone' ); // phpcs:ignore ?>Mesa Central <?php echo esc_html( tfx_opt( 'tfx_phone' ) ); ?></a>
+		<a class="tb-phone" href="tel:<?php echo esc_attr( tfx_opt( 'tfx_phone_link' ) ); ?>"><?php echo tfx_icon( 'phone' ); // phpcs:ignore ?>Mesa Central <?php echo esc_html( tfx_opt( 'tfx_phone' ) ); ?></a>
 		<a href="mailto:<?php echo esc_attr( tfx_opt( 'tfx_email' ) ); ?>"><?php echo tfx_icon( 'mail' ); // phpcs:ignore ?><?php echo esc_html( tfx_opt( 'tfx_email' ) ); ?></a>
 		<a href="<?php echo esc_url( home_url( '/distribuidores/' ) ); ?>"><?php echo tfx_icon( 'store' ); // phpcs:ignore ?>Sé distribuidor</a>
 		<a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>"><?php echo tfx_icon( 'chat' ); // phpcs:ignore ?>Contacto</a>
