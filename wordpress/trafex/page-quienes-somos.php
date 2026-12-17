@@ -12,7 +12,11 @@ $quote = home_url( '/cotizador/' );
 		<p class="pg-lead">Trafex es la marca de insumos de seguridad vial de EGSA. Llevamos su experiencia a una tienda simple: eliges, cotizas en línea y te lo despachamos a todo Chile.</p>
 		<?php tfx_egsa_badge(); ?>
 		</div>
-		<figure class="pg-photo"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/galpon-egsa.webp' ); ?>" alt="Galpón de EGSA en San Ignacio 080, Quilicura" width="1672" height="941" loading="eager"><figcaption>Nuestro galpón en Quilicura</figcaption></figure>
+		<div class="pg-carr" aria-label="EGSA: bodega y proyectos">
+			<?php $n = 0; foreach ( array( 'galpon-egsa' => 'Galpón de EGSA en Quilicura', 'ruta-los-vilos-la-serena' => 'Ruta Los Vilos – La Serena', 'demarcacion-vial-maquina-egsa' => 'Demarcación vial', 'galeria-flota-v2' => 'Flota de EGSA', 'servicio-senalizacion' => 'Señalización vertical', 'servicio-defensas' => 'Defensas camineras' ) as $f => $alt ) : ?>
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/qs-' . $f . '-sm.webp' ); ?>" alt="<?php echo esc_attr( $alt ); ?>" width="640" height="360" style="animation-delay:<?php echo 4 * $n++; ?>s"<?php echo $n > 1 ? ' loading="lazy"' : ''; ?>>
+			<?php endforeach; ?>
+		</div>
 	</div>
 </section>
 
