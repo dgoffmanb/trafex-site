@@ -4,12 +4,15 @@ get_header();
 $shop  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
 $quote = home_url( '/cotizador/' );
 ?>
-<section class="pg-hero">
+<section class="pg-hero pg-hero-img">
 	<div class="wrap">
+		<div class="pg-hero-txt">
 		<p class="eyebrow">Quiénes somos</p>
 		<h1>Trafex es una marca de EGSA</h1>
 		<p class="pg-lead">Trafex es la marca de insumos de seguridad vial de EGSA. Llevamos su experiencia a una tienda simple: eliges, cotizas en línea y te lo despachamos a todo Chile.</p>
 		<?php tfx_egsa_badge(); ?>
+		</div>
+		<figure class="pg-photo"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/galpon-egsa.webp' ); ?>" alt="Galpón de EGSA en San Ignacio 080, Quilicura" width="1672" height="941" loading="eager"><figcaption>Nuestro galpón en Quilicura</figcaption></figure>
 	</div>
 </section>
 
