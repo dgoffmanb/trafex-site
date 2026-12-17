@@ -21,12 +21,6 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 	</div>
 </section>
 
-<nav class="wrap quick" aria-label="Accesos rápidos">
-	<a href="<?php echo esc_url( $quote ); ?>"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?>Cotizador</a>
-	<a href="<?php echo esc_url( home_url( '/despacho/' ) ); ?>"><?php echo tfx_icon( 'truck' ); // phpcs:ignore ?>Despacho</a>
-	<a href="#mas-vendidos"><?php echo tfx_icon( 'star' ); // phpcs:ignore ?>Más vendidos</a>
-	<a href="<?php echo esc_url( home_url( '/distribuidores/' ) ); ?>"><?php echo tfx_icon( 'store' ); // phpcs:ignore ?>Sé distribuidor</a>
-</nav>
 
 <?php endif; ?>
 <div class="wrap"><section class="trust" aria-label="Por qué Trafex">
@@ -45,6 +39,13 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 	<?php endforeach; ?>
 	</div>
 </section>
+
+<nav class="wrap quick" aria-label="Accesos rápidos">
+	<a href="<?php echo esc_url( $quote ); ?>"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?>Cotizador</a>
+	<a href="<?php echo esc_url( home_url( '/despacho/' ) ); ?>"><?php echo tfx_icon( 'truck' ); // phpcs:ignore ?>Despacho</a>
+	<a href="#mas-vendidos"><?php echo tfx_icon( 'star' ); // phpcs:ignore ?>Más vendidos</a>
+	<a href="<?php echo esc_url( home_url( '/distribuidores/' ) ); ?>"><?php echo tfx_icon( 'store' ); // phpcs:ignore ?>Sé distribuidor</a>
+</nav>
 
 <section class="wrap sec" id="mas-vendidos">
 	<div class="sec-h"><h2><?php echo tfx_icon( 'trend' ); // phpcs:ignore ?>Lo más vendido</h2><a class="pill pill-red" href="<?php echo esc_url( $shop ); ?>">Ver todo <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></a></div>

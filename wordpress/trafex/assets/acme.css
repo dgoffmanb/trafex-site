@@ -419,3 +419,8 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 .home .trust{margin-top:16px}
 h1.trust-mid{font-size:19px;letter-spacing:0}
 @media (max-width:1080px){.trust-mid{display:grid!important;grid-column:1/-1;order:-1;clip-path:none;padding:12px 16px;font-size:17px}h1.trust-mid{font-size:17px}}
+/* accesos rápidos bajo las categorías */
+.home .quick{margin-top:22px}
+@media (min-width:861px){.home .quick{grid-template-columns:repeat(4,1fr)}}
+/* círculos de "Mesa Central" y "Mi cotización" 5% más chicos */
+@media (min-width:861px){.hdr-main .tool .ic{width:43.7px;height:43.7px}.hdr-main .tool .ic svg{width:20.9px;height:20.9px}}
