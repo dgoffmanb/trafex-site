@@ -21,7 +21,7 @@ $quote = home_url( '/cotizador/' );
 		<div class="ab-ctas"><a class="btn btn-red" href="<?php echo esc_url( $shop ); ?>">Ver productos</a><a class="btn btn-out" href="<?php echo esc_url( $quote ); ?>">Ir al cotizador</a></div>
 	</div>
 	<div class="ab-egsa">
-		<p class="ab-egsa-t">Sobre EGSA</p>
+		<p class="ab-egsa-t">Sobre EGSA: expertos desde el 2003 en vialidad</p>
 		<p class="ab-egsa-p">EGSA es una empresa chilena fundada en 2003. Fabrica, instala y mantiene señales de tránsito, demarcación y pórticos para concesiones, obras públicas, aeropuertos e industria, con fábrica propia en Quilicura.</p>
 		<div class="ab-stats">
 			<div><b>23 años</b><span>desde 2003</span></div>

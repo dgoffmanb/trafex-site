@@ -25,7 +25,7 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 <?php endif; ?>
 <div class="wrap"><section class="trust" aria-label="Por qué Trafex">
 	<div><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?><span><b>Cotiza online</b>Te contactamos en minutos</span></div>
-	<div><?php echo tfx_icon( 'award' ); // phpcs:ignore ?><span><b>Expertos desde 2003</b>23 años en seguridad vial</span></div>
+	<div><?php echo tfx_icon( 'award' ); // phpcs:ignore ?><span><b>Expertos desde el 2003</b>En vialidad</span></div>
 	<h1 class="trust-mid">La tienda de seguridad vial<br>para obras, calles y estacionamientos</h1>
 	<div><?php echo tfx_icon( 'shield' ); // phpcs:ignore ?><span><b>Stock disponible</b>Disponibilidad inmediata</span></div>
 	<div><?php echo tfx_icon( 'chat' ); // phpcs:ignore ?><span><b>Asesoría sin costo</b>Te ayudamos a elegir</span></div>
