@@ -25,10 +25,10 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 <?php endif; ?>
 <div class="wrap"><section class="trust" aria-label="Por qué Trafex">
 	<div><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?><span><b>Cotiza online</b>Te contactamos en minutos</span></div>
-	<div><?php echo tfx_icon( 'shield' ); // phpcs:ignore ?><span><b>Stock disponible</b>Disponibilidad inmediata</span></div>
+	<div><?php echo tfx_icon( 'award' ); // phpcs:ignore ?><span><b>Expertos desde 2003</b>23 años en seguridad vial</span></div>
 	<h1 class="trust-mid">La tienda de seguridad vial<br>para obras, calles y estacionamientos</h1>
+	<div><?php echo tfx_icon( 'shield' ); // phpcs:ignore ?><span><b>Stock disponible</b>Disponibilidad inmediata</span></div>
 	<div><?php echo tfx_icon( 'chat' ); // phpcs:ignore ?><span><b>Asesoría sin costo</b>Te ayudamos a elegir</span></div>
-	<div><?php echo tfx_icon( 'truck' ); // phpcs:ignore ?><span><b>Despacho a todo Chile</b><?php echo tfx_quote_only() ? 'Incluido en tu cotización' : 'Calcúlalo en cada producto'; ?></span></div>
 </section></div>
 
 <section class="wrap sec">
@@ -52,5 +52,25 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 	<div class="grid">
 	<?php foreach ( $featured as $p ) { $GLOBALS['product'] = $p; $GLOBALS['post'] = get_post( $p->get_id() ); setup_postdata( $GLOBALS['post'] ); wc_get_template_part( 'content', 'product' ); } wp_reset_postdata(); ?>
 	</div>
+</section>
+
+<?php /* Clientes: logos rotando (por ahora los mismos de EGSA). Archivos en assets/img/clientes/. */
+$tfx_clientes = array(
+		array( 'Sacyr', 'sacyr', 29 ),
+		array( 'Ferrovial', 'ferrovial', 32 ),
+		array( 'Ministerio de Obras Públicas', 'mop', 40 ),
+		array( 'Echeverría Izquierdo', 'echeverria', 33 ),
+		array( 'Icafal', 'icafal', 30 ),
+		array( 'Ingeniería Civil Vicente', 'icv', 33 ),
+		array( 'Autopista del Sol', 'autopistasantiagosanantonio', 29 ),
+		array( 'Aeropuerto Nuevo Pudahuel', 'nuevopudahuel', 27 ),
+); ?>
+<section class="wrap sec clientes" aria-label="Clientes">
+	<div class="sec-h"><h2><?php echo tfx_icon( 'award' ); // phpcs:ignore ?>Confían en nosotros</h2></div>
+	<div class="cl-marquee"><div class="cl-track">
+		<?php for ( $rep = 0; $rep < 2; $rep++ ) : foreach ( $tfx_clientes as $c ) : ?>
+		<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/clientes/cliente-' . $c[1] . '.png' ); ?>" alt="<?php echo $rep ? '' : esc_attr( $c[0] ); ?>" style="height:<?php echo (int) $c[2]; ?>px" loading="lazy"<?php echo $rep ? ' aria-hidden="true"' : ''; ?>>
+		<?php endforeach; endfor; ?>
+	</div></div>
 </section>
 <?php get_footer();

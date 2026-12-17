@@ -424,3 +424,10 @@ h1.trust-mid{font-size:19px;letter-spacing:0}
 @media (min-width:861px){.home .quick{grid-template-columns:repeat(4,1fr)}}
 /* círculos de "Mesa Central" y "Mi cotización" 5% más chicos */
 @media (min-width:861px){.hdr-main .tool .ic{width:43.7px;height:43.7px}.hdr-main .tool .ic svg{width:20.9px;height:20.9px}}
+/* clientes rotando */
+.clientes .cl-marquee{overflow:hidden;border:1px solid #E6E7EA;border-radius:10px;background:#fff;padding:22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.clientes .cl-track{display:flex;align-items:center;gap:64px;width:max-content;animation:tfx-clientes 34s linear infinite}
+.clientes .cl-track img{width:auto;filter:grayscale(1);opacity:.75;flex:none}
+.clientes .cl-marquee:hover .cl-track{animation-play-state:paused}
+@keyframes tfx-clientes{to{transform:translateX(calc(-50% - 32px))}}
+@media (prefers-reduced-motion:reduce){.clientes .cl-track{animation:none}}
