@@ -8,6 +8,7 @@ $addr = tfx_opt( 'tfx_address' );
 		<p class="eyebrow">Contacto</p>
 		<h1>Hablemos de lo que necesitas</h1>
 		<p class="pg-lead">Escríbenos y te respondemos a la brevedad en horario hábil. Si ya sabes qué productos necesitas, el cotizador es el camino más rápido.</p>
+		<?php tfx_egsa_badge(); ?>
 	</div>
 </section>
 

@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFX_VER', '1.8.3' );
+define( 'TFX_VER', '1.8.4' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -189,4 +189,10 @@ function tfx_clientes_marquee() {
 		}
 	}
 	echo '</div></div>';
+}
+
+/* Sello "Una marca de EGSA" (respaldo) */
+function tfx_egsa_badge() {
+	printf( '<a class="egsa-badge" href="https://www.egsa.cl" target="_blank" rel="noopener"><span>Una marca de</span><img src="%s" alt="EGSA" width="88" height="30"></a>',
+		esc_url( get_template_directory_uri() . '/assets/img/egsa-logo.png' ) );
 }
