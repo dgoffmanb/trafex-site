@@ -23,7 +23,7 @@ $addr = tfx_opt( 'tfx_address' );
 		<a class="ct-card" href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo rawurlencode( $addr . ', Santiago, Chile' ); ?>" target="_blank" rel="noopener"><span class="ic"><?php echo tfx_icon( 'store' ); // phpcs:ignore ?></span><span><small>Bodega</small><b><?php echo esc_html( $addr ); ?></b><em>Ver en Google Maps</em></span></a>
 		<div class="ct-card ct-plain"><span class="ic"><?php echo tfx_icon( 'truck' ); // phpcs:ignore ?></span><span><small>Despacho a todo Chile</small><b>1 a 2 días hábiles en Santiago</b><em>2 a 5 días hábiles en regiones</em></span></div>
 		<a class="ct-cta" href="<?php echo esc_url( home_url( '/cotizador/' ) ); ?>"><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?>Ir al cotizador</a>
-		<a class="ct-egsa" href="https://www.egsa.cl" target="_blank" rel="noopener"><small>¿Proyecto vial? Señalización, demarcación o estudios en terreno</small><b>Contacta a EGSA <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></b></a>
+		<a class="ct-egsa" href="https://www.egsa.cl" target="_blank" rel="noopener"><small>Trafex es la marca de insumos de EGSA. ¿Necesitas señalización, demarcación o estudios en terreno?</small><b>Contacta a EGSA en egsa.cl <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></b></a>
 	</aside>
 </section>
 <?php get_footer();

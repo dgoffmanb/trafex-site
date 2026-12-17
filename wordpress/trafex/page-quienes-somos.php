@@ -8,7 +8,7 @@ $quote = home_url( '/cotizador/' );
 	<div class="wrap">
 		<p class="eyebrow">Quiénes somos</p>
 		<h1>Trafex es una marca de EGSA</h1>
-		<p class="pg-lead">EGSA es una empresa chilena de señalización y seguridad vial fundada en 2003. Trafex es su marca de productos de seguridad vial: tomamos esa experiencia y la pusimos en una tienda simple, donde eliges, cotizas en línea y te lo despachamos a todo Chile.</p>
+		<p class="pg-lead">Trafex es la marca de insumos de seguridad vial de EGSA. Llevamos su experiencia a una tienda simple: eliges, cotizas en línea y te lo despachamos a todo Chile.</p>
 		<?php tfx_egsa_badge(); ?>
 	</div>
 </section>
@@ -21,14 +21,15 @@ $quote = home_url( '/cotizador/' );
 		<div class="ab-ctas"><a class="btn btn-red" href="<?php echo esc_url( $shop ); ?>">Ver productos</a><a class="btn btn-out" href="<?php echo esc_url( $quote ); ?>">Ir al cotizador</a></div>
 	</div>
 	<div class="ab-egsa">
-		<p class="ab-egsa-t">La experiencia de EGSA</p>
+		<p class="ab-egsa-t">Sobre EGSA</p>
+		<p class="ab-egsa-p">EGSA es una empresa chilena fundada en 2003. Fabrica, instala y mantiene señales de tránsito, demarcación y pórticos para concesiones, obras públicas, aeropuertos e industria, con fábrica propia en Quilicura.</p>
 		<div class="ab-stats">
 			<div><b>23 años</b><span>desde 2003</span></div>
 			<div><b>+170.000</b><span>señales de tránsito fabricadas</span></div>
 			<div><b>+1.800 kms</b><span>de demarcación vial ejecutados</span></div>
 			<div><b>+5.000</b><span>clientes</span></div>
 		</div>
-		<a class="ab-egsa-l" href="https://www.egsa.cl" target="_blank" rel="noopener">Conoce EGSA <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></a>
+		<a class="ab-egsa-l" href="https://www.egsa.cl" target="_blank" rel="noopener">Conoce EGSA en egsa.cl <?php echo tfx_icon( 'arrow' ); // phpcs:ignore ?></a>
 	</div>
 </section>
 
