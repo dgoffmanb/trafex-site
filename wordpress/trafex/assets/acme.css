@@ -415,3 +415,7 @@ h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0}
 @media (min-width:861px){.hdr-main .search{flex:0 1 600px;max-width:600px}}
 /* el dibujo del logo está ~1 px más abajo dentro de su imagen: lo subimos para que su centro calce con el del buscador */
 @media (min-width:861px){.hdr-main .logo img{position:relative;top:-1px}}
+/* portada sin banner: la franja de beneficios abre la página y su texto central es el título (h1) */
+.home .trust{margin-top:16px}
+h1.trust-mid{font-size:19px;letter-spacing:0}
+@media (max-width:1080px){.trust-mid{display:grid!important;grid-column:1/-1;order:-1;clip-path:none;padding:12px 16px;font-size:17px}h1.trust-mid{font-size:17px}}

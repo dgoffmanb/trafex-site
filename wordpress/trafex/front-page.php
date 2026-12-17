@@ -9,6 +9,7 @@ $shop  = wc_get_page_permalink( 'shop' );
 $quote = tfx_quote_url();
 $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src="' . esc_url( $u ) . '" alt="" loading="eager">' : ''; };
 ?>
+<?php /* Banner principal y accesos rápidos desactivados (16 dic 2026): la portada parte directo en la franja de beneficios. Para volver, cambiar false por true. */ if ( false ) : ?>
 <section class="wrap h-top">
 	<div class="hero2" style="--bg:url(<?php echo esc_url( get_template_directory_uri() . '/assets/img/hero-ruta.webp' ); ?>)">
 		<div class="pt">
@@ -27,10 +28,11 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 	<a href="<?php echo esc_url( home_url( '/distribuidores/' ) ); ?>"><?php echo tfx_icon( 'store' ); // phpcs:ignore ?>Sé distribuidor</a>
 </nav>
 
+<?php endif; ?>
 <div class="wrap"><section class="trust" aria-label="Por qué Trafex">
 	<div><?php echo tfx_icon( 'quote' ); // phpcs:ignore ?><span><b>Cotiza online</b>Te contactamos en minutos</span></div>
 	<div><?php echo tfx_icon( 'shield' ); // phpcs:ignore ?><span><b>Stock disponible</b>Disponibilidad inmediata</span></div>
-	<p class="trust-mid">La tienda de seguridad vial<br>para obras, calles y estacionamientos</p>
+	<h1 class="trust-mid">La tienda de seguridad vial<br>para obras, calles y estacionamientos</h1>
 	<div><?php echo tfx_icon( 'chat' ); // phpcs:ignore ?><span><b>Asesoría sin costo</b>Te ayudamos a elegir</span></div>
 	<div><?php echo tfx_icon( 'truck' ); // phpcs:ignore ?><span><b>Despacho a todo Chile</b><?php echo tfx_quote_only() ? 'Incluido en tu cotización' : 'Calcúlalo en cada producto'; ?></span></div>
 </section></div>
