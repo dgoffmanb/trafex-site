@@ -15,7 +15,7 @@ $quote = home_url( '/cotizador/' );
 
 <section class="wrap sec ab-two">
 	<div class="ab-txt">
-		<h2>Qué es Trafex</h2>
+		<h2>Líderes en seguridad vial</h2>
 		<p>Tachas, tachones, conos, delineadores, barreras, señales y pegamentos para obras, calles y estacionamientos. Productos con stock disponible para que no tengas que esperar.</p>
 		<p>EGSA suma más de 23 años en señalización y seguridad vial: señalización vertical, demarcación vial, defensas camineras y estudios de impacto vial a lo largo de Chile.</p>
 		<div class="ab-ctas"><a class="btn btn-red" href="<?php echo esc_url( $shop ); ?>">Ver productos</a><a class="btn btn-out" href="<?php echo esc_url( $quote ); ?>">Ir al cotizador</a></div>
