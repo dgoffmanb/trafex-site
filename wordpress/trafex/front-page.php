@@ -54,23 +54,8 @@ $img   = function ( $slug ) { $u = tfx_prod_img( $slug ); return $u ? '<img src=
 	</div>
 </section>
 
-<?php /* Clientes: logos rotando (por ahora los mismos de EGSA). Archivos en assets/img/clientes/. */
-$tfx_clientes = array(
-		array( 'Sacyr', 'sacyr', 29 ),
-		array( 'Ferrovial', 'ferrovial', 32 ),
-		array( 'Ministerio de Obras Públicas', 'mop', 40 ),
-		array( 'Echeverría Izquierdo', 'echeverria', 33 ),
-		array( 'Icafal', 'icafal', 30 ),
-		array( 'Ingeniería Civil Vicente', 'icv', 33 ),
-		array( 'Autopista del Sol', 'autopistasantiagosanantonio', 29 ),
-		array( 'Aeropuerto Nuevo Pudahuel', 'nuevopudahuel', 27 ),
-); ?>
 <section class="wrap sec clientes" aria-label="Clientes">
 	<div class="sec-h"><h2><?php echo tfx_icon( 'award' ); // phpcs:ignore ?>Confían en nosotros</h2></div>
-	<div class="cl-marquee"><div class="cl-track">
-		<?php for ( $rep = 0; $rep < 2; $rep++ ) : foreach ( $tfx_clientes as $c ) : ?>
-		<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/clientes/cliente-' . $c[1] . '.png' ); ?>" alt="<?php echo $rep ? '' : esc_attr( $c[0] ); ?>" style="height:<?php echo (int) $c[2]; ?>px" loading="lazy"<?php echo $rep ? ' aria-hidden="true"' : ''; ?>>
-		<?php endforeach; endfor; ?>
-	</div></div>
+	<?php tfx_clientes_marquee(); ?>
 </section>
 <?php get_footer();

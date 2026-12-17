@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFX_VER', '1.8.2' );
+define( 'TFX_VER', '1.8.3' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -168,4 +168,25 @@ function tfx_prod_img( $slug ) {
 /* Modo solo cotizador (WooCommerce → Cotizador y despacho → Modo de la tienda) */
 function tfx_quote_only() {
 	return class_exists( 'TQ_Settings' ) && TQ_Settings::quote_only();
+}
+
+
+/* ---------- Clientes (por ahora, clientes de EGSA) ---------- */
+function tfx_clientes() {
+	return array(
+		array( 'Sacyr', 'sacyr', 29 ), array( 'Ferrovial', 'ferrovial', 32 ), array( 'Ministerio de Obras Públicas', 'mop', 40 ),
+		array( 'Echeverría Izquierdo', 'echeverria', 33 ), array( 'Icafal', 'icafal', 30 ), array( 'Ingeniería Civil Vicente', 'icv', 33 ),
+		array( 'Autopista del Sol', 'autopistasantiagosanantonio', 29 ), array( 'Aeropuerto Nuevo Pudahuel', 'nuevopudahuel', 27 ),
+	);
+}
+function tfx_clientes_marquee() {
+	echo '<div class="cl-marquee"><div class="cl-track">';
+	for ( $rep = 0; $rep < 2; $rep++ ) {
+		foreach ( tfx_clientes() as $c ) {
+			printf( '<img src="%s" alt="%s" style="height:%dpx" loading="lazy"%s>',
+				esc_url( get_template_directory_uri() . '/assets/img/clientes/cliente-' . $c[1] . '.png' ),
+				$rep ? '' : esc_attr( $c[0] ), (int) $c[2], $rep ? ' aria-hidden="true"' : '' );
+		}
+	}
+	echo '</div></div>';
 }
