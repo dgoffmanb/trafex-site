@@ -504,3 +504,5 @@ a.ct-card:hover{border-color:#16181C}
 @keyframes tfx-carr{0%{opacity:0}3%{opacity:1}16.6%{opacity:1}19.6%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.pg-carr img{animation:none}.pg-carr img:not(:first-child){display:none}}
 @media (max-width:900px){.pg-hero-img .wrap{flex-direction:column;align-items:flex-start;gap:20px}.pg-carr{width:100%}}
+/* carrusel 30% más ancho (416 px) sin agrandar la franja: se reduce el relleno vertical en lo justo */
+@media (min-width:901px){.pg-carr{width:416px}.pg-hero-img .wrap{padding-top:30px;padding-bottom:30px}}
